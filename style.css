@@ -1429,13 +1429,13 @@ tbody tr:nth-child(4){animation-delay:1540ms}
 .lz .count-num{display:inline;font:inherit;color:inherit}
 .lz-strip b,.lz-float-stat b,.lz-float-pipe b{white-space:nowrap}
 
-/* ===== Landing footer v2: big rounded panel, columns, giant gradient wordmark ===== */
+/* ===== Landing footer: big rounded panel, columns ===== */
 .lz-footer{position:relative;overflow:hidden;border-radius:42px;color:var(--ink);
   background:linear-gradient(160deg,rgba(255,255,255,.88),rgba(226,235,250,.78));
   backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%);
   border:1px solid rgba(255,255,255,.8);
   box-shadow:0 34px 80px -38px rgba(16,32,92,.55),inset 0 1px 0 rgba(255,255,255,.95);
-  --lz-footer-pad-x:clamp(24px,4vw,56px);padding:clamp(30px,4vw,54px) var(--lz-footer-pad-x) 0}
+  --lz-footer-pad-x:clamp(24px,4vw,56px);padding:clamp(30px,4vw,54px) var(--lz-footer-pad-x) clamp(28px,3.5vw,44px)}
 .lz-footer::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
   background:
    linear-gradient(rgba(108,92,231,.10) 1px,transparent 1px),
@@ -1459,12 +1459,6 @@ tbody tr:nth-child(4){animation-delay:1540ms}
 .lz-footer-icons a:hover{color:#4a3fd6;transform:translateY(-3px)}
 .lz-footer-icons svg{width:100%;height:100%;display:block}
 .lz-footer-credit{position:relative;margin:30px 0 0;font-size:12.5px;color:rgba(16,20,26,.5)}
-.lz-footer-giant{position:relative;display:block;width:calc(100% + var(--lz-footer-pad-x) * 2);height:clamp(54px,8.5vw,114px);
-  margin:18px calc(var(--lz-footer-pad-x) * -1) 0;
-  font-family:'New Rocker',Lexend,sans-serif;font-size:208px;font-weight:400;letter-spacing:0;
-  opacity:.5;
-  filter:drop-shadow(0 10px 18px rgba(38,38,38,.35));
-  user-select:none;pointer-events:none}
 .shell.dark .lz-footer{background:linear-gradient(160deg,rgba(22,28,58,.82),rgba(18,30,66,.72));
   border-color:rgba(255,255,255,.18);color:#f2f4f8}
 .shell.dark .lz-footer-col h4{color:rgba(232,237,255,.5)}
@@ -1478,7 +1472,7 @@ tbody tr:nth-child(4){animation-delay:1540ms}
   .lz-footer-brand{grid-column:span 2;margin-bottom:6px}
 }
 @media(max-width:640px){
-  .lz-footer{--lz-footer-pad-x:22px;border-radius:32px;padding:28px 22px 0}
+  .lz-footer{--lz-footer-pad-x:22px;border-radius:32px;padding:28px 22px 30px}
   .lz-footer-grid{gap:26px 18px}
   .lz-footer-mid{grid-template-columns:34px 1fr;gap:16px}
   .lz-footer-icons{grid-column:span 2;justify-self:start;flex-direction:row;gap:20px}
