@@ -255,8 +255,17 @@ tbody tr:hover{background:rgba(255,255,255,.55)}
 .form-panel input{border:1px solid #ddd;border-radius:16px;padding:13px;background:#fff}
 .hint{color:#888;font-size:13px}
 .cal-grid,.quote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.cal-card,.quote-card{background:rgba(255,255,255,.9);border-radius:30px;padding:24px;animation:rise .95s var(--ease) both}
-.cal-card span{color:#5b74a8;font-weight:800}.cal-card p,.quote-card p{color:#777}
+.cal-card,.quote-card{background:rgba(255,255,255,.9);border-radius:30px;padding:24px;animation:rise .95s var(--ease) both;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}
+.day-chip{display:inline-flex;align-items:center;background:#dbe5f7;color:#5b74a8;font-weight:800;font-size:12.5px;letter-spacing:.02em;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.card-time{font-style:normal;font-weight:700;color:#8a8f9a;font-size:13px;white-space:nowrap}
+.card-title{display:block;font-size:18px;line-height:1.3}
+.card-sub{color:#777;margin:0;line-height:1.45}
+.quote-status{font-style:normal;font-weight:700;color:#5b74a8;font-size:13px;white-space:nowrap}
+.quote-amount{display:flex;justify-content:space-between;align-items:center;width:100%;margin:8px 0 4px}
+.quote-amount strong{font-size:20px}
+.quote-card .btn{align-self:flex-start;margin-top:auto}
+.shell.dark .day-chip{background:rgba(131,162,219,.22);color:#b9cdf2}
 .dark-panel{background:var(--ink);color:#fff;margin-top:18px}.dark-panel p{color:#cfd3dc}
 .case-list{display:grid;gap:12px}
 .case-card{background:rgba(255,255,255,.9);border-radius:26px;padding:18px 22px;display:grid;grid-template-columns:60px 1fr auto auto auto auto;gap:18px;align-items:center}
@@ -270,8 +279,6 @@ tbody tr:hover{background:rgba(255,255,255,.55)}
 .donut{width:150px;height:150px;border-radius:50%;background:conic-gradient(var(--blue) 0 34%,var(--coral) 34% 67%,#c9c9cf 67%)}
 .dot{width:11px;height:11px;border-radius:50%;display:inline-block;margin-right:8px}
 .dot.blue{background:var(--blue)}.dot.pink{background:var(--coral)}.dot.grey{background:#c9c9cf}
-.quote-card div{display:flex;justify-content:space-between;margin:18px 0}
-.quote-card em{font-style:normal;font-weight:700;color:#5b74a8}
 .drawer-backdrop{position:fixed;inset:0;background:rgba(16,20,26,.45);backdrop-filter:blur(6px);z-index:50}
 .drawer{position:absolute;right:0;top:0;height:100%;width:min(430px,92vw);background:#f7f7f9;color:var(--ink);padding:34px;overflow-y:auto;animation:slide .65s var(--ease) both}
 .drawer .close{float:right;width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
@@ -612,3 +619,58 @@ button.mini-chip:hover{transform:translateY(-2px)}
 @media(max-width:1100px){.rail{width:56px}.rail-btn{width:42px;height:42px}.main{padding-left:2px}
 .topnav button{padding:8px 8px;font-size:12.5px}.top-actions .circle-btn{width:38px;height:38px}
 .top-actions .avatar-wrap>.avatar{width:38px;height:38px}.topbar{gap:8px}}
+
+/* Dark mode contrast pass (Rezi 2026-12-18): every muted/pastel/white surface
+   gets a readable dark counterpart. Appended last so it wins over base rules. */
+.connectors{color:var(--ink)}
+.shell.dark{--muted:rgba(255,255,255,.62)}
+.shell.dark .connectors{color:#e8edf7}
+.shell.dark .conn.black{stroke:#e8edf7}
+.shell.dark .conn.blue{stroke:#9db8e8}
+.shell.dark .conn.red{stroke:#e59a9a}
+.shell.dark th{color:#aab4c6}
+.shell.dark tbody tr:hover{background:rgba(255,255,255,.06)}
+.shell.dark .status,.shell.dark .prio{color:#10141A}
+.shell.dark .status-pill{color:#10141A}
+.shell.dark .status-pill.blue{background:#9db8e8}
+.shell.dark .status-pill.coral{background:#e59a9a}
+.shell.dark .plus-circle{background:rgba(255,255,255,.1);color:#f2f4f8;border:1px solid rgba(255,255,255,.18)}
+.shell.dark .donut-bubble{background:#2a3347;color:#fff;border:1px solid rgba(255,255,255,.22)}
+.shell.dark .donut-track{stroke:rgba(255,255,255,.14)}
+.shell.dark input,.shell.dark textarea{background:rgba(255,255,255,.07);color:#f2f4f8;border-color:rgba(255,255,255,.16)}
+.shell.dark input::placeholder,.shell.dark textarea::placeholder{color:#8b96ab}
+.shell.dark .search{box-shadow:none;border:1px solid rgba(255,255,255,.14)}
+.shell.dark .search-bar input{background:transparent;border:0}
+.shell.dark .btn.ghost{background:rgba(255,255,255,.08);color:#f2f4f8;border-color:rgba(255,255,255,.2)}
+.shell.dark .btn.dark{background:#f2f4f8;color:var(--ink)}
+.shell.dark .rail-btn.theme.active{background:#f2f4f8;color:var(--ink)}
+.shell.dark .circle-btn.black{background:#f2f4f8;color:var(--ink)}
+.shell.dark .tile.black{background:#f2f4f8;color:var(--ink)}
+.shell.dark .tile-cursor{color:#f2f4f8}
+.shell.dark .tile-cursor .icon{fill:#2a3347}
+.shell.dark .cust-info span,.shell.dark .cust-info small,.shell.dark .opp-card span,
+.shell.dark .card-sub,.shell.dark .case-card span,.shell.dark .kpis span,.shell.dark .kpis small,
+.shell.dark .hint,.shell.dark .activity li,.shell.dark .opp-actions small{color:#a3aec2}
+.shell.dark .card-time{color:#a3aec2}
+.shell.dark .quote-status,.shell.dark .case-id,.shell.dark .opp-meta em{color:#9db8e8!important}
+.shell.dark .meter,.shell.dark .bar{background:rgba(255,255,255,.14)}
+.shell.dark .star-btn{color:rgba(255,255,255,.45)}
+.shell.dark .star-btn.on{color:#f2f4f8}
+.shell.dark .star-btn.on .icon{fill:#f2f4f8}
+.shell.dark .pipe-col header span{background:rgba(255,255,255,.14);color:#f2f4f8}
+.shell.dark .opp-actions button{background:rgba(255,255,255,.1);color:#f2f4f8}
+.shell.dark .opp-actions button:disabled{opacity:.35}
+.shell.dark .drawer{background:#1b2334;color:#f2f4f8}
+.shell.dark .drawer .close{background:rgba(255,255,255,.1);color:#f2f4f8}
+.shell.dark .drawer dl div,.shell.dark .detail-dl div{border-color:rgba(255,255,255,.1)}
+.shell.dark .modal-close{background:rgba(255,255,255,.1);color:#f2f4f8}
+.shell.dark .switch{background:rgba(255,255,255,.2)}
+.shell.dark .switch.on{background:var(--blue)}
+.shell.dark .search-quick button{background:rgba(255,255,255,.12);color:#f2f4f8}
+.shell.dark .avatar-wrap>.avatar{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.shell.dark .avatar-badge.white{background:#2a3347;color:#f2f4f8}
+.shell.dark .toast{background:#f2f4f8;color:var(--ink)}
+.shell.dark .rail-btn::after{background:#f2f4f8;color:var(--ink)}
+.shell.dark .dark-panel{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.shell.dark .m-fab{background:#f2f4f8;color:var(--ink)}
+.shell.dark .m-pill-dark{background:#f2f4f8;color:var(--ink)}

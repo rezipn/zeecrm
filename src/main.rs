@@ -439,7 +439,10 @@ fn App() -> impl IntoView {
                   <button class="btn dark" on:click=move|_| open_form("add-event",0)>"+ Tambah Jadwal"</button></div>
                   <div class="cal-grid">
                     {move || event_list.get().into_iter().map(|e| { let eid=e.id; view!{
-                      <article class="cal-card clickable" on:click=move|_| open("event",eid)><span>{e.day}</span><b>{e.title}</b><p>{e.company}</p><em>{e.time}" WIB"</em></article>
+                      <article class="cal-card clickable" on:click=move|_| open("event",eid)>
+                        <div class="card-top"><span class="day-chip">{e.day}</span><em class="card-time">{e.time}" WIB"</em></div>
+                        <b class="card-title">{e.title}</b><p class="card-sub">{e.company}</p>
+                      </article>
                     }}).collect_view()}
                   </div>
                   <div class="panel dark-panel"><h3>"Allocate to Resolution Team"</h3><p>"3 follow-up berisiko lewat SLA minggu ini — prioritaskan PT Delta Konstruksi dan PT Mega Distribusi."</p>
@@ -490,7 +493,10 @@ fn App() -> impl IntoView {
                   <button class="btn dark" on:click=move|_| open_form("add-quote",0)>"+ Tambah Quote"</button></div>
                   <div class="quote-grid">
                     {move || quote_list.get().into_iter().map(|q| { let qid=q.id; view!{
-                      <article class="quote-card clickable" on:click=move|_| open("quote",qid)><span>{q.no}</span><b>{q.title}</b><p>{q.company}</p><div><strong>{q.amount}</strong><em>{q.status}</em></div>
+                      <article class="quote-card clickable" on:click=move|_| open("quote",qid)>
+                        <div class="card-top"><span class="day-chip">{q.no}</span><em class="quote-status">{q.status}</em></div>
+                        <b class="card-title">{q.title}</b><p class="card-sub">{q.company}</p>
+                        <div class="quote-amount"><strong>{q.amount}</strong></div>
                       <button class="btn ghost" on:click=move|ev| { ev.stop_propagation();
                         quote_list.update(|v| if let Some(x)=v.iter_mut().find(|x|x.id==qid){x.status="Terkirim";});
                         toast.set("Quote ditandai terkirim ke pelanggan (demo)".into()); }>"Kirim Quote"</button></article>
@@ -521,7 +527,7 @@ fn App() -> impl IntoView {
 
                     <div class="board-cols">
                       <svg class="connectors" viewBox="0 0 1240 470" preserveAspectRatio="none" aria-hidden="true">
-                        <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#10141A"/></marker></defs>
+                        <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
                         <path class="conn blue draw-line" d="M292 121 C 306 121, 300 45, 315 45"/>
                         <path class="conn blue draw-line" d="M292 121 C 306 121, 300 136, 315 136"/>
                         <path class="conn blue draw-line" d="M292 362 C 306 362, 300 227, 315 227"/>
