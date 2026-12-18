@@ -272,6 +272,7 @@ fn App() -> impl IntoView {
     let reply = RwSignal::new(String::new());
     let copied = RwSignal::new(false);
     let fast_anim = RwSignal::new(false);
+    let demo_email = RwSignal::new(String::new());
     let mail_read = RwSignal::new(false);
     let bell_read = RwSignal::new(false);
     // Sliding nav pill geometry: (left px, width px, measured?)
@@ -343,29 +344,122 @@ fn App() -> impl IntoView {
     <div class=move|| match (dark.get(), fast_anim.get()) { (true,true)=>"shell dark fast", (true,false)=>"shell dark", (false,true)=>"shell fast", _=>"shell" }>
       {move || if page.get()=="landing" {
         view!{
-        <main class="landing">
-          <header class="l-nav">
-            <Logo/>
-            <nav><button on:click=go("journeys")>"Relationship"</button><button on:click=go("opportunities")>"Opportunities"</button><button on:click=go("cases")>"Cases"</button><button on:click=go("reports")>"Reports"</button></nav>
-            <button class="btn dark" on:click=go("journeys")>"Coba Demo"</button>
-          </header>
-          <section class="hero">
-            <span class="pill">"DEMO PORTFOLIO · DATA DUMMY · RUST + WEBASSEMBLY"</span>
-            <h1>"Customer Journeys,"<br/>"tanpa pelanggan hilang di tengah jalan."</h1>
-            <p>"ZeeCRM menyatukan leads, pipeline peluang, cases, kalender follow-up, quotes, dan laporan dalam satu alur yang jelas — dari case masuk sampai pelanggan puas."</p>
-            <div class="hero-cta">
-              <button class="btn dark big" on:click=go("journeys")>"Masuk Dashboard Demo →"</button>
-              <button class="btn ghost big" on:click=go("opportunities")>"Lihat Pipeline"</button>
-            </div>
-            <div class="hero-stats">
-              <button on:click=go("leads")><b><CountUp target=8 delay_ms=650/></b><span>"Pelanggan dummy"</span></button>
-              <button on:click=go("opportunities")><b>"Rp"<CountUp target=786 delay_ms=800/>" jt"</b><span>"Pipeline peluang"</span></button>
-              <button on:click=go("cases")><b><CountUp target=6 delay_ms=950/></b><span>"Cases aktif"</span></button>
-              <button on:click=move|_| open("help",0)><b>"Rust"</b><span>"Leptos + WASM"</span></button>
+        <main class="landing lz">
+          <section class="lz-hero">
+            <header class="lz-nav">
+              <span class="lz-logo-pill"><Logo/></span>
+              <nav>
+                <button on:click=go("journeys")>"Relationship"</button>
+                <button on:click=go("opportunities")>"Opportunities"</button>
+                <button on:click=go("leads")>"Leads"</button>
+                <button on:click=go("cases")>"Cases"</button>
+                <button on:click=go("reports")>"Reports"</button>
+              </nav>
+              <button class="lz-btn white" on:click=go("journeys")>"Coba Demo"</button>
+            </header>
+            <div class="lz-hero-grid">
+              <div class="lz-hero-copy">
+                <span class="lz-eyebrow">"DEMO PORTFOLIO · DATA DUMMY · RUST + WEBASSEMBLY"</span>
+                <h1>"Pelanggan terurus, peluang tidak hilang di tengah jalan."</h1>
+                <p>"ZeeCRM menyatukan leads, pipeline peluang, cases, kalender follow-up, quotes, dan laporan dalam satu alur Customer Journeys yang jelas — dari case masuk sampai pelanggan puas."</p>
+                <div class="lz-email">
+                  <input type="email" placeholder="Email kerja kamu (opsional, demo)" aria-label="Email demo"
+                    prop:value=move||demo_email.get() on:input=move|ev| demo_email.set(event_target_value(&ev))/>
+                  <button on:click=go("journeys")>"Masuk Demo →"</button>
+                </div>
+                <small>"Tanpa daftar, tanpa kirim email. Semua data di demo ini dummy."</small>
+                <div class="lz-hero-links">
+                  <button on:click=go("opportunities")>"Lihat Pipeline"</button>
+                  <button on:click=go("reports")>"Lihat Laporan"</button>
+                </div>
+              </div>
+              <div class="lz-hero-visual" aria-hidden="true">
+                <div class="lz-float lz-float-stat">
+                  <span>"Follow-up tepat waktu"</span>
+                  <b><CountUp target=92 delay_ms=700/>"%"</b>
+                  <div class="lz-mini-bars"><i style="height:38%"></i><i style="height:55%"></i><i style="height:47%"></i><i style="height:72%"></i><i style="height:92%"></i></div>
+                </div>
+                <div class="lz-float lz-float-photo">
+                  <img src="https://randomuser.me/api/portraits/women/44.jpg" alt=""
+                    on:error=move|ev| { if let Some(t)=ev.current_target() { if let Ok(el)=t.dyn_into::<HtmlElement>() { let _=el.set_attribute("style","display:none"); } } }/>
+                  <div><b>"Sari Wulandari"</b><span>"PT Nusantara Garment · dummy"</span></div>
+                </div>
+                <div class="lz-float lz-float-case">
+                  <span class="lz-check"><Icon name="check"/></span>
+                  <div><b>"Case selesai"</b><span>"SLA terjaga · demo"</span></div>
+                </div>
+                <div class="lz-float lz-float-pipe">
+                  <span>"Pipeline peluang"</span><b>"Rp"<CountUp target=786 delay_ms=900/>" jt"</b>
+                  <div class="lz-pipe-track"><i></i></div>
+                </div>
+              </div>
             </div>
           </section>
-          <footer class="l-foot"><b>"ZeeCRM"</b><span>"Custom CRM mulai dari kebutuhan timmu · Semarang / remote · Data dummy · Foto latar: Pawel Czerwinski / Unsplash"</span>
-          <button class="btn dark" on:click=go("journeys")>"Coba Demo"</button></footer>
+
+          <section class="lz-strip reveal">
+            <button on:click=go("leads")><b><CountUp target=8 delay_ms=200/></b><span>"Pelanggan dummy siap dijelajahi"</span></button>
+            <button on:click=go("opportunities")><b>"Rp"<CountUp target=786 delay_ms=350/>" jt"</b><span>"Nilai pipeline peluang demo"</span></button>
+            <button on:click=go("cases")><b><CountUp target=6 delay_ms=500/></b><span>"Cases aktif dengan SLA"</span></button>
+            <button on:click=go("reports")><b><CountUp target=7 delay_ms=650/></b><span>"Menu terhubung, tanpa tombol mati"</span></button>
+          </section>
+
+          <section class="lz-section reveal">
+            <div class="lz-sec-head">
+              <span class="lz-label">"LAYANAN"</span>
+              <div><h2>"Satu sistem untuk seluruh perjalanan pelanggan"</h2>
+              <p>"Setiap modul di bawah ini bisa langsung kamu klik dan coba di dashboard demo."</p></div>
+            </div>
+            <div class="lz-services">
+              <div class="lz-service-main">
+                <h3>"Solusi yang disediakan"</h3>
+                <button on:click=go("journeys")>"Customer Journeys"</button>
+                <button on:click=go("leads")>"Leads & Pelanggan"</button>
+                <button class="active" on:click=go("opportunities")>"Pipeline Peluang"</button>
+                <button on:click=go("cases")>"Cases & SLA"</button>
+                <button on:click=go("quotes")>"Quotes & Penawaran"</button>
+              </div>
+              <button class="lz-card" on:click=go("journeys")><span class="lz-ic"><Icon name="share2"/></span><b>"Customer Journeys"</b><p>"Alur case dari alokasi, identifikasi isu, resolusi teknis, sampai tugas baru — beralur dan terlihat."</p><span class="lz-more">"Buka alur →"</span></button>
+              <button class="lz-card" on:click=go("calendar")><span class="lz-ic"><Icon name="cal"/></span><b>"Kalender Follow-up"</b><p>"Jadwal demo, training, dan penagihan quote tidak lagi tercecer di catatan pribadi."</p><span class="lz-more">"Lihat jadwal →"</span></button>
+              <button class="lz-card" on:click=go("reports")><span class="lz-ic"><Icon name="db"/></span><b>"Laporan Pipeline"</b><p>"KPI, pipeline per tahap, dan cases per prioritas, lengkap dengan export CSV."</p><span class="lz-more">"Lihat laporan →"</span></button>
+              <button class="lz-card" on:click=go("quotes")><span class="lz-ic"><Icon name="send"/></span><b>"Quotes Cepat"</b><p>"Penawaran dari peluang aktif, status terkirim sampai disetujui terpantau jelas."</p><span class="lz-more">"Lihat quotes →"</span></button>
+            </div>
+          </section>
+
+          <section class="lz-why reveal">
+            <span class="lz-label light">"KENAPA ZEECRM"</span>
+            <h2>"Dibangun dari pengalaman operasi nyata, bukan sekadar tampilan."</h2>
+            <div class="lz-why-grid">
+              <div><b>"Alur, bukan daftar"</b><p>"Customer Journeys menunjukkan siapa mengerjakan apa dan tahap berikutnya, seperti alur kerja tim sungguhan."</p></div>
+              <div><b>"Semua tombol hidup"</b><p>"Search, pesan, notifikasi, CRUD, sampai export CSV — tidak ada tombol pajangan di demo ini."</p></div>
+              <div><b>"Rust WebAssembly"</b><p>"Frontend Rust Leptos yang dikompilasi ke WebAssembly: ringan, cepat, dan beda dari CRM kebanyakan."</p></div>
+            </div>
+            <button class="lz-btn white" on:click=go("journeys")>"Coba Dashboard-nya"</button>
+          </section>
+
+          <section class="lz-section reveal">
+            <div class="lz-sec-head">
+              <span class="lz-label">"TESTIMONI DUMMY"</span>
+              <div><h2>"Kata mereka di data demo ini"</h2>
+              <p>"Nama dan kutipan berikut dummy untuk keperluan portofolio, bukan testimoni pelanggan asli."</p></div>
+            </div>
+            <div class="lz-testi">
+              <article><Avatar name="Sari Wulandari" color="#83A2DB"/><p>"Alur case-nya jelas, tim kami tahu persis tahap berikutnya tanpa tanya-tanya lagi."</p><b>"Sari Wulandari"</b><span>"PT Nusantara Garment · dummy"</span></article>
+              <article><Avatar name="Budi Santoso" color="#CE6969"/><p>"Pipeline dan follow-up quote akhirnya satu tempat. Tidak ada lagi peluang yang lupa dikejar."</p><b>"Budi Santoso"</b><span>"CV Berkah Logistik · dummy"</span></article>
+              <article><Avatar name="Rina Amelia" color="#E8B86D"/><p>"Kalender follow-up dan SLA case membantu cabang kami tetap rapi setiap minggu."</p><b>"Rina Amelia"</b><span>"PT Sinar Retailindo · dummy"</span></article>
+            </div>
+          </section>
+
+          <section class="lz-cta reveal">
+            <div><h2>"Siap lihat CRM-nya bekerja?"</h2>
+            <p>"Masuk ke dashboard demo, klik semua menunya, dan bayangkan alur ini untuk timmu."</p></div>
+            <button class="lz-btn white big" on:click=go("journeys")>"Masuk Dashboard Demo →"</button>
+          </section>
+
+          <footer class="lz-foot">
+            <span class="lz-logo-pill"><Logo/></span>
+            <span>"Custom CRM mulai dari kebutuhan timmu · Semarang / remote · Demo portfolio, data dummy · Foto latar: Pawel Czerwinski / Unsplash"</span>
+            <button class="lz-btn white" on:click=go("journeys")>"Coba Demo"</button>
+          </footer>
         </main>}.into_any()
       } else {
         view!{
