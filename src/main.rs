@@ -89,14 +89,47 @@ fn Icon(name:&'static str) -> impl IntoView {
     view!{ <svg class=cls viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=d/></svg> }
 }
 
-/// Initial avatar (never a stranger's photo) with optional count badge.
+/// Stable dummy portrait per person (randomuser.me stock portraits, never
+/// photos from the SugarCRM reference). Unknown/new names get a deterministic
+/// pravatar image so every added customer still has a consistent photo.
+fn avatar_photo(name:&str)->String{
+    let known = match name {
+        "Sari Wulandari" => Some("women/44"),
+        "Budi Santoso" => Some("men/32"),
+        "Rina Amelia" => Some("women/68"),
+        "Andi Pratama" => Some("men/75"),
+        "Maya Kusuma" => Some("women/17"),
+        "Fajar Nugroho" => Some("men/41"),
+        "Intan Permata" => Some("women/26"),
+        "Rudi Hartono" => Some("men/85"),
+        "Rezi Palifta" => Some("men/22"),
+        _ => None,
+    };
+    match known {
+        Some(p) => format!("https://randomuser.me/api/portraits/{}.jpg", p),
+        None => {
+            let n = name.bytes().fold(0usize, |a,b| a + b as usize) % 70 + 1;
+            format!("https://i.pravatar.cc/150?img={}", n)
+        }
+    }
+}
+
+/// Dummy-photo avatar with initials fallback if the image fails to load,
+/// plus an optional count badge.
 #[component]
 fn Avatar(name:&'static str, color:&'static str, #[prop(optional)] size:&'static str,
           #[prop(optional)] badge:(&'static str,&'static str)) -> impl IntoView {
     let cls = if size.is_empty() { "avatar".to_string() } else { format!("avatar {}", size) };
+    let photo_ok = RwSignal::new(true);
     view!{
       <span class="avatar-wrap" title=name>
-        <span class=cls style=format!("background:{}",color)>{initials(name)}</span>
+        <span class=cls style=format!("background:{}",color)>
+          <span class="avatar-initials">{initials(name)}</span>
+          {move || if photo_ok.get() {
+              view!{<img class="avatar-photo" src=avatar_photo(name) alt=name loading="lazy"
+                on:error=move|_| photo_ok.set(false)/>}.into_any()
+          } else { view!{<span></span>}.into_any() }}
+        </span>
         {if badge.0.is_empty() { view!{<span></span>}.into_any() } else { let (txt,kind)=badge; view!{ <span class=format!("avatar-badge {}",kind)>
             {if txt=="+" { view!{<Icon name="plus"/>}.into_any() } else { view!{<span>{txt}</span>}.into_any() }}
         </span> }.into_any() }}
@@ -171,9 +204,9 @@ fn App() -> impl IntoView {
         ("Maya Kusuma","#B49AD9","+","white"),("Fajar Nugroho","#10141A","1","red"),
         ("Intan Permata","#5B74A8","+","white"),("Rudi Hartono","#CE6969","+","white"),
     ];
-    let rail: [(&str,&str,&str);10] = [
+    let rail: [(&str,&str,&str);9] = [
         ("chev-l","Back","landing"),("share2","Relationship","journeys"),("share","Share","journeys"),
-        ("star","Starred","leads"),("plus","New","leads"),("phone","Mobile","journeys"),
+        ("plus","New Lead","leads"),("phone","Mobile","journeys"),
         ("db","Database","leads"),("cal","Calendar","calendar"),("send","Send","quotes"),("alert","Alerts","cases"),
     ];
 
@@ -291,7 +324,7 @@ fn App() -> impl IntoView {
                         let id=c.id;
                         view!{ <article class="cust-card" on:click=move|_| selected.set(Some(id))>
                           <Avatar name=c.name color=c.color/>
-                          <div><b>{c.name}</b><span>{c.company}</span><small>{format!("{} · {}",c.city,c.segment)}</small></div>
+                          <div class="cust-info"><b>{c.name}</b><span>{c.company}</span><small>{format!("{} · {}",c.city,c.segment)}</small></div>
                           <div class="cust-side"><strong>{c.value}</strong><em class=format!("status {}",c.status)>{c.status}</em></div>
                         </article> }
                       }).collect_view() }}

@@ -54,10 +54,12 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
 .circle-btn.sm{width:44px;height:44px}.circle-btn.sm .icon{width:19px;height:19px}
 .circle-btn.black{background:var(--ink);color:#fff}
 .dot-badge{position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--coral)}
-.avatar-wrap{position:relative;display:inline-grid;flex:none}
-.avatar{width:52px;height:52px;border-radius:50%;color:#fff;display:inline-flex;align-items:center;justify-content:center;line-height:1;font-weight:700;font-size:16px}
-.avatar.md{width:44px;height:44px;font-size:14px}.avatar.sm{width:36px;height:36px;font-size:12px}
-.avatar.lg{width:72px;height:72px;font-size:22px}
+.avatar-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;line-height:0}
+.avatar-wrap>.avatar{position:relative;overflow:hidden;width:52px;height:52px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1;font-weight:700;font-size:16px;flex:none;padding:0;margin:0}
+.avatar-wrap>.avatar>.avatar-initials{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;line-height:1;text-align:center;margin:0;padding:0;color:inherit}
+.avatar-wrap>.avatar>.avatar-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:50%;display:block;margin:0;padding:0}
+.avatar-wrap>.avatar.md{width:44px;height:44px;font-size:14px}.avatar-wrap>.avatar.sm{width:36px;height:36px;font-size:12px}
+.avatar-wrap>.avatar.lg{width:72px;height:72px;font-size:22px}
 .avatar-badge{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);width:22px;height:22px;border-radius:50%;
   display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;border:2px solid #EDEEF2;animation:popIn .9s var(--ease) .7s both;z-index:2}
 .avatar-badge.blue{background:var(--blue)}.avatar-badge.red{background:var(--coral)}
@@ -206,7 +208,7 @@ tbody tr:hover{background:rgba(255,255,255,.55)}
 .donut-label{position:absolute;top:10.5%;left:50%;transform:translateX(-50%);color:#fff;font-size:13px;font-weight:600}
 
 /* Other desktop pages */
-.split{display:grid;grid-template-columns:1.25fr .85fr;gap:18px}
+.split{display:grid;grid-template-columns:1.25fr .85fr;gap:18px;align-items:stretch}
 .status,.prio{font-style:normal;font-weight:700;font-size:12px;padding:6px 10px;border-radius:999px;background:#e8edf7}
 .status.Aktif{background:#dbe5f7}.status.Follow-up{background:#f7e8c9}.status.Baru{background:#dff2e6}.status.Berisiko{background:#f3d7d7}
 .pipeline{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;align-items:start}
@@ -221,11 +223,16 @@ tbody tr:hover{background:rgba(255,255,255,.55)}
 .opp-actions{display:flex;justify-content:space-between;align-items:center}
 .opp-actions button{width:36px;height:36px;border-radius:50%;background:#f0f0f3;font-weight:800}
 .opp-actions button:disabled{opacity:.3}
-.cust-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
-.cust-card{background:rgba(255,255,255,.9);border-radius:28px;padding:20px;display:flex;gap:16px;align-items:center;cursor:pointer;transition:.55s var(--ease)}
+.cust-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:14px;align-content:stretch;height:100%}
+.cust-card{background:rgba(255,255,255,.9);border-radius:28px;padding:20px;display:flex;gap:16px;align-items:center;cursor:pointer;transition:.55s var(--ease);height:100%;min-height:112px}
 .cust-card:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(16,20,26,.12)}
-.cust-card span,.cust-card small{display:block;color:#777;margin-top:3px}
-.cust-side{margin-left:auto;text-align:right;display:grid;gap:8px}
+.cust-info{min-width:0;flex:1}
+.cust-info b{display:block;line-height:1.25}
+.cust-info span,.cust-info small{display:block;color:#777;margin-top:3px;line-height:1.35}
+.cust-side{margin-left:auto;text-align:right;display:grid;gap:8px;justify-items:end;flex:none}
+.cust-side .status{text-align:center;min-width:74px}
+.form-panel{height:100%;display:flex;flex-direction:column}
+.form-panel .hint{margin-top:auto;padding-top:18px}
 .form-panel label{display:grid;gap:7px;margin:14px 0;font-weight:600}
 .form-panel input{border:1px solid #ddd;border-radius:16px;padding:13px;background:#fff}
 .hint{color:#888;font-size:13px}
