@@ -318,7 +318,7 @@ fn App() -> impl IntoView {
               <button on:click=move|_| open("help",0)><b>"Rust"</b><span>"Leptos + WASM"</span></button>
             </div>
           </section>
-          <footer class="l-foot"><b>"ZeeCRM"</b><span>"Custom CRM mulai dari kebutuhan timmu · Semarang / remote · Data dummy"</span>
+          <footer class="l-foot"><b>"ZeeCRM"</b><span>"Custom CRM mulai dari kebutuhan timmu · Semarang / remote · Data dummy · Foto latar: Pawel Czerwinski / Unsplash"</span>
           <button class="btn dark" on:click=go("journeys")>"Coba Demo"</button></footer>
         </main>}.into_any()
       } else {
@@ -1296,6 +1296,7 @@ fn App() -> impl IntoView {
               <li><b>"Opportunities"</b>" — pipeline, panah untuk geser tahap, klik kartu untuk detail."</li>
               <li><b>"Cases / Quotes / Calendar"</b>" — tambah, edit, hapus dengan konfirmasi, semua data dummy."</li>
               <li><b>"Pencarian"</b>" — ikon kaca pembesar mencari pelanggan, peluang, case, dan quote."</li>
+              <li><b>"Kredit foto"</b>" — foto latar oleh Pawel Czerwinski via Unsplash."</li>
             </ul>
             <div class="modal-actions wrap">
               <button class="btn dark" on:click=move|_| { modal.set(None); page.set("journeys".into()); }>"Mulai dari Customer Journeys"</button>
