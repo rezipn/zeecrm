@@ -428,16 +428,16 @@ fn App() -> impl IntoView {
                     <div class="board-cols">
                       <svg class="connectors" viewBox="0 0 1240 470" preserveAspectRatio="none" aria-hidden="true">
                         <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#10141A"/></marker></defs>
-                        <path class="conn blue draw-line" d="M288 105 C 305 105, 298 58, 316 58"/>
-                        <path class="conn blue draw-line" d="M288 105 C 305 105, 298 140, 316 140"/>
-                        <path class="conn blue draw-line" d="M288 320 C 305 320, 298 222, 316 222"/>
-                        <path class="conn red flow" d="M592 304 C 608 304, 602 58, 620 58"/>
-                        <path class="conn red flow" d="M592 386 C 608 386, 602 140, 620 140"/>
-                        <path class="conn red flow" d="M592 386 C 608 386, 602 304, 620 304"/>
-                        <path class="conn red flow" d="M592 304 C 608 304, 602 386, 620 386"/>
-                        <path class="conn black draw-line" d="M896 222 C 940 222, 905 92, 938 78" marker-end="url(#arrow)"/>
-                        {[(288,105),(316,58),(316,140),(288,320),(316,222)].into_iter().map(|(x,y)| view!{<circle class="port blue" cx=x cy=y r="4"/>}).collect_view()}
-                        {[(592,304),(620,58),(592,386),(620,140),(620,304),(620,386)].into_iter().map(|(x,y)| view!{<circle class="port red" cx=x cy=y r="4"/>}).collect_view()}
+                        <path class="conn blue draw-line" d="M292 121 C 306 121, 300 45, 315 45"/>
+                        <path class="conn blue draw-line" d="M292 121 C 306 121, 300 136, 315 136"/>
+                        <path class="conn blue draw-line" d="M292 362 C 306 362, 300 227, 315 227"/>
+                        <path class="conn red flow" d="M606 318 C 620 318, 616 45, 631 45"/>
+                        <path class="conn red flow" d="M606 409 C 620 409, 616 136, 631 136"/>
+                        <path class="conn red flow" d="M606 409 C 620 409, 616 318, 631 318"/>
+                        <path class="conn red flow" d="M606 318 C 620 318, 616 409, 631 409"/>
+                        <path class="conn black draw-line" d="M922 227 C 952 227, 918 84, 946 66" marker-end="url(#arrow)"/>
+                        {[(292,121),(315,45),(315,136),(292,362),(315,227)].into_iter().map(|(x,y)| view!{<circle class="port blue" cx=x cy=y r="4"/>}).collect_view()}
+                        {[(606,318),(631,45),(606,409),(631,136),(631,318),(631,409)].into_iter().map(|(x,y)| view!{<circle class="port red" cx=x cy=y r="4"/>}).collect_view()}
                       </svg>
 
                       <div class="jcol" style="animation-delay:140ms">
