@@ -36,9 +36,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
 
 /* Logo / buttons / pills */
 .logo{display:inline-flex;align-items:center;gap:9px;font-size:28px;letter-spacing:-.02em}
-.logo-mark{display:flex;align-items:center;justify-content:center;color:var(--ink)}
-.shell.dark .logo-mark{color:#fff}
-.logo-mark .icon{width:28px;height:28px}
+.logo-mark{display:inline-flex;align-items:center;justify-content:center;flex:none;line-height:0}
+.logo-mark svg{height:30px;width:auto;display:block}
 .wordmark b{font-weight:700}.wordmark span{font-weight:300}
 .logo-btn{padding:0}
 .btn{padding:11px 18px;border-radius:999px;font-weight:700;transition:.55s var(--ease)}
@@ -266,7 +265,7 @@ tbody tr:hover{background:rgba(255,255,255,.55)}
 .mobile-app{display:none}
 .m-screen{position:relative;min-height:100dvh;padding:20px 20px 110px;animation:screenIn .85s var(--ease) both;overflow:hidden}
 .m-home-head,.m-top{display:flex;justify-content:space-between;align-items:center;gap:14px}
-.m-home-head .logo{font-size:24px}.m-home-head .logo-mark .icon{width:24px;height:24px}
+.m-home-head .logo{font-size:24px}.m-home-head .logo-mark svg{height:24px}
 .m-top-right{display:flex;gap:10px;align-items:center}
 .m-top .circle-btn,.m-home-head .circle-btn{width:44px;height:44px}
 .m-title{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.12;margin:26px 0 20px}
@@ -431,7 +430,7 @@ tbody tr:hover{background:rgba(255,255,255,.55)}
 @media(max-width:767px){
   .m-home-head{gap:8px}
   .m-home-head .logo{font-size:21px;gap:6px}
-  .m-home-head .logo-mark .icon{width:21px;height:21px}
+  .m-home-head .logo-mark svg{height:21px}
   .m-home-head .m-top-right{gap:8px}
   .m-home-head .circle-btn{width:40px;height:40px}
   .m-home-head .avatar{width:40px;height:40px;font-size:13px}
