@@ -855,3 +855,407 @@ tbody tr:hover{background:rgba(255,255,255,.45)}
     border:0;border-radius:0;padding:2px;box-shadow:none}
   .shell.dark .m-home-head,.shell.dark .m-top{background:transparent;border:0;box-shadow:none}
 }
+
+/* ===== Full smooth staggered animation pass (all menus, slow like porto) =====
+   Entrance uses fill-mode backwards so hover transforms work after it ends
+   and nothing stays hidden. Delays make items appear one by one. */
+@keyframes riseBlur{from{opacity:0;transform:translateY(26px) scale(.985);filter:blur(10px)}
+  55%{filter:blur(2px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes pageIn{from{opacity:0}to{opacity:1}}
+@keyframes barGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes riseTile{from{opacity:0;transform:translateY(30px) rotate(var(--rot,0deg)) scale(.94);filter:blur(8px)}
+  to{opacity:1;transform:rotate(var(--rot,0deg));filter:blur(0)}}
+@keyframes riseBehind{from{opacity:0;transform:translateY(30px) scale(.94);filter:blur(8px)}
+  to{opacity:.82;transform:scale(.97);filter:blur(0)}}
+@property --pie-a{syntax:"<percentage>";inherits:false;initial-value:34%}
+@property --pie-b{syntax:"<percentage>";inherits:false;initial-value:67%}
+@keyframes pieSweep{from{--pie-a:0%;--pie-b:0%}to{--pie-a:34%;--pie-b:67%}}
+.count-num{font-variant-numeric:tabular-nums}
+
+/* Menu transition + page head */
+.page{animation:pageIn .9s var(--ease) both}
+.page-head{animation:riseBlur 1.05s var(--ease) backwards}
+.page-head .head-actions>*{animation:popIn .9s var(--ease) backwards}
+.page-head .head-actions>*:nth-child(2){animation-delay:.14s}
+.journeys-title{animation:riseBlur 1.1s var(--ease) backwards}
+.board{animation:riseBlur 1.25s var(--ease) .15s backwards}
+.board-tools .circle-btn{animation:popIn .9s var(--ease) backwards}
+.board-tools .circle-btn:nth-child(2){animation-delay:.12s}
+.board-tools .circle-btn:nth-child(3){animation-delay:.24s}
+.topnav button{animation:fadeDown .95s var(--ease) backwards}
+.top-actions>*{animation:popIn .9s var(--ease) backwards}
+.rail-btn{animation:rise 1s var(--ease) backwards}
+
+.topnav button:nth-child(2){animation-delay:0ms}
+.topnav button:nth-child(3){animation-delay:70ms}
+.topnav button:nth-child(4){animation-delay:140ms}
+.topnav button:nth-child(5){animation-delay:210ms}
+.topnav button:nth-child(6){animation-delay:280ms}
+.topnav button:nth-child(7){animation-delay:350ms}
+.topnav button:nth-child(8){animation-delay:420ms}
+.top-actions>*:nth-child(1){animation-delay:120ms}
+.top-actions>*:nth-child(2){animation-delay:230ms}
+.top-actions>*:nth-child(3){animation-delay:340ms}
+.top-actions>*:nth-child(4){animation-delay:450ms}
+
+/* Journeys columns, task rows, tiles */
+.jcol{animation:riseBlur 1.15s var(--ease) backwards}
+.task-row{animation:riseBlur .95s var(--ease) backwards}
+.alloc{animation:riseBlur 1s var(--ease) backwards}
+.col-caption{animation:fadeIn 1.1s var(--ease) backwards}
+.tile{animation:riseTile 1.05s var(--ease) backwards,floaty 8.5s ease-in-out infinite}
+.tile.black{animation:riseTile 1.05s var(--ease) backwards,floaty 8.5s ease-in-out infinite,glow 5s ease-in-out infinite}
+.tile:hover{animation-play-state:paused}
+.bottom-row>.panel{animation:riseBlur 1.2s var(--ease) backwards}
+tbody tr{animation:riseBlur .95s var(--ease) backwards}
+.knowledge-foot>*{animation:popIn .85s var(--ease) backwards}
+.ticket-stats button{animation:riseBlur .95s var(--ease) backwards}
+.ticket-activity li{animation:riseBlur .9s var(--ease) backwards}
+.donut-box{animation:riseBlur 1.1s var(--ease) backwards}
+
+.jcol:nth-child(1){animation-delay:250ms} .jcol:nth-child(1) .col-caption{animation-delay:700ms}
+.jcol:nth-child(2){animation-delay:400ms} .jcol:nth-child(2) .col-caption{animation-delay:850ms}
+.jcol:nth-child(3){animation-delay:550ms} .jcol:nth-child(3) .col-caption{animation-delay:1000ms}
+.jcol:nth-child(4){animation-delay:700ms} .jcol:nth-child(4) .col-caption{animation-delay:1150ms}
+.jcard.rows .task-row:nth-child(1){animation-delay:580ms}
+.jcard.rows .task-row:nth-child(2){animation-delay:710ms}
+.jcard.rows .task-row:nth-child(3){animation-delay:840ms}
+.jcard.rows .task-row:nth-child(4){animation-delay:970ms}
+.jcard.rows .task-row:nth-child(5){animation-delay:1100ms}
+.jcard.rows .task-row:nth-child(6){animation-delay:1230ms}
+.jcard.tall .alloc:nth-of-type(1){animation-delay:.5s}.jcard.tall .alloc:nth-of-type(2){animation-delay:.68s}
+.bottom-row>.panel:nth-child(1){animation-delay:650ms}
+.bottom-row>.panel:nth-child(2){animation-delay:820ms}
+tbody tr:nth-child(1){animation-delay:1060ms}
+tbody tr:nth-child(2){animation-delay:1220ms}
+tbody tr:nth-child(3){animation-delay:1380ms}
+tbody tr:nth-child(4){animation-delay:1540ms}
+.knowledge-foot>*:nth-child(1){animation-delay:1380ms}
+.knowledge-foot>*:nth-child(2){animation-delay:1510ms}
+.knowledge-foot>*:nth-child(3){animation-delay:1640ms}
+.knowledge-foot>*:nth-child(4){animation-delay:1770ms}
+.ticket-stats button:nth-child(1){animation-delay:1200ms}
+.ticket-stats button:nth-child(2){animation-delay:1350ms}
+.ticket-stats button:nth-child(3){animation-delay:1500ms}
+.ticket-activity li:nth-child(1){animation-delay:1300ms}
+.ticket-activity li:nth-child(2){animation-delay:1450ms}
+.ticket-activity li:nth-child(3){animation-delay:1600ms}
+.donuts .donut-box:nth-child(1){animation-delay:1150ms}
+.donuts .donut-box:nth-child(2){animation-delay:1350ms}
+
+/* Reports: KPI stagger, bars grow in sequence, pie sweeps, legend staggers */
+.kpis>button{animation:riseBlur 1.1s var(--ease) backwards}
+.split>.panel{animation:riseBlur 1.15s var(--ease) backwards}
+.bar-row{animation:riseBlur .9s var(--ease) backwards}
+.bar i,.meter i{transform-origin:left center;animation:barGrow 1.7s var(--ease) backwards}
+.meter i{animation-duration:1.4s;animation-delay:.65s}
+.donut{background:conic-gradient(var(--violet) 0 var(--pie-a),var(--mint) var(--pie-a) var(--pie-b),rgba(255,255,255,.55) var(--pie-b));
+  animation:pieSweep 1.9s var(--ease) .95s backwards,riseBlur 1.1s var(--ease) .8s backwards;
+  transition:transform .65s var(--ease)}
+.donut:hover{transform:scale(1.045) rotate(4deg)}
+.donut-wrap li{animation:riseBlur .9s var(--ease) backwards;list-style:none}
+.donut-wrap .dot{animation:popIn .8s var(--ease) backwards}
+
+.kpis>button:nth-child(1){animation-delay:150ms}
+.kpis>button:nth-child(2){animation-delay:300ms}
+.kpis>button:nth-child(3){animation-delay:450ms}
+.kpis>button:nth-child(4){animation-delay:600ms}
+.split>.panel:nth-child(1){animation-delay:600ms}
+.split>.panel:nth-child(2){animation-delay:780ms}
+.split .panel .bar-row:nth-child(2){animation-delay:650ms}
+.split .panel .bar-row:nth-child(2) .bar i{animation-delay:750ms}
+.split .panel .bar-row:nth-child(3){animation-delay:840ms}
+.split .panel .bar-row:nth-child(3) .bar i{animation-delay:940ms}
+.split .panel .bar-row:nth-child(4){animation-delay:1030ms}
+.split .panel .bar-row:nth-child(4) .bar i{animation-delay:1130ms}
+.split .panel .bar-row:nth-child(5){animation-delay:1220ms}
+.split .panel .bar-row:nth-child(5) .bar i{animation-delay:1320ms}
+.split .panel .bar-row:nth-child(6){animation-delay:1410ms}
+.split .panel .bar-row:nth-child(6) .bar i{animation-delay:1510ms}
+.donut-wrap li:nth-child(1){animation-delay:1200ms}
+.donut-wrap li:nth-child(1) .dot{animation-delay:1300ms}
+.donut-wrap li:nth-child(2){animation-delay:1370ms}
+.donut-wrap li:nth-child(2) .dot{animation-delay:1470ms}
+.donut-wrap li:nth-child(3){animation-delay:1540ms}
+.donut-wrap li:nth-child(3) .dot{animation-delay:1640ms}
+
+/* Opportunities pipeline columns + cards */
+.pipe-col{animation:riseBlur 1.1s var(--ease) backwards}
+.pipe-col header span{animation:popIn .85s var(--ease) backwards}
+.opp-card{animation:riseBlur .95s var(--ease) backwards;transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.opp-card:hover{transform:translateY(-4px)}
+/* Leads cards + form */
+.cust-card{animation:riseBlur 1s var(--ease) backwards}
+.form-panel>*{animation:riseBlur .9s var(--ease) backwards}
+/* Calendar / Cases / Quotes cards */
+.cal-card,.quote-card{animation:riseBlur 1.05s var(--ease) backwards;transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.cal-card:hover,.quote-card:hover{transform:translateY(-4px)}
+.case-card{animation:riseBlur 1s var(--ease) backwards;transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.case-card:hover{transform:translateX(5px)}
+.dark-panel{animation:riseBlur 1.15s var(--ease) .85s backwards}
+.day-chip,.prio,.status,.quote-status{animation:popIn .8s var(--ease) backwards}
+
+.pipe-col:nth-child(1){animation-delay:120ms}
+.pipe-col:nth-child(1) header span{animation-delay:350ms}
+.pipe-col:nth-child(1) .opp-card{animation-delay:300ms}
+.pipe-col:nth-child(1) .opp-card:nth-of-type(2){animation-delay:430ms}
+.pipe-col:nth-child(1) .opp-card:nth-of-type(3){animation-delay:560ms}
+.pipe-col:nth-child(2){animation-delay:260ms}
+.pipe-col:nth-child(2) header span{animation-delay:490ms}
+.pipe-col:nth-child(2) .opp-card{animation-delay:440ms}
+.pipe-col:nth-child(2) .opp-card:nth-of-type(2){animation-delay:570ms}
+.pipe-col:nth-child(2) .opp-card:nth-of-type(3){animation-delay:700ms}
+.pipe-col:nth-child(3){animation-delay:400ms}
+.pipe-col:nth-child(3) header span{animation-delay:630ms}
+.pipe-col:nth-child(3) .opp-card{animation-delay:580ms}
+.pipe-col:nth-child(3) .opp-card:nth-of-type(2){animation-delay:710ms}
+.pipe-col:nth-child(3) .opp-card:nth-of-type(3){animation-delay:840ms}
+.pipe-col:nth-child(4){animation-delay:540ms}
+.pipe-col:nth-child(4) header span{animation-delay:770ms}
+.pipe-col:nth-child(4) .opp-card{animation-delay:720ms}
+.pipe-col:nth-child(4) .opp-card:nth-of-type(2){animation-delay:850ms}
+.pipe-col:nth-child(4) .opp-card:nth-of-type(3){animation-delay:980ms}
+.pipe-col:nth-child(5){animation-delay:680ms}
+.pipe-col:nth-child(5) header span{animation-delay:910ms}
+.pipe-col:nth-child(5) .opp-card{animation-delay:860ms}
+.pipe-col:nth-child(5) .opp-card:nth-of-type(2){animation-delay:990ms}
+.pipe-col:nth-child(5) .opp-card:nth-of-type(3){animation-delay:1120ms}
+.cust-grid .cust-card:nth-child(1){animation-delay:150ms}
+.cust-grid .cust-card:nth-child(2){animation-delay:250ms}
+.cust-grid .cust-card:nth-child(3){animation-delay:350ms}
+.cust-grid .cust-card:nth-child(4){animation-delay:450ms}
+.cust-grid .cust-card:nth-child(5){animation-delay:550ms}
+.cust-grid .cust-card:nth-child(6){animation-delay:650ms}
+.cust-grid .cust-card:nth-child(7){animation-delay:750ms}
+.cust-grid .cust-card:nth-child(8){animation-delay:850ms}
+.form-panel>*:nth-child(1){animation-delay:560ms}
+.form-panel>*:nth-child(2){animation-delay:670ms}
+.form-panel>*:nth-child(3){animation-delay:780ms}
+.form-panel>*:nth-child(4){animation-delay:890ms}
+.form-panel>*:nth-child(5){animation-delay:1000ms}
+.form-panel>*:nth-child(6){animation-delay:1110ms}
+.cal-grid .cal-card:nth-child(1){animation-delay:150ms}
+.quote-grid .quote-card:nth-child(1){animation-delay:150ms}
+.cal-grid .cal-card:nth-child(2){animation-delay:270ms}
+.quote-grid .quote-card:nth-child(2){animation-delay:270ms}
+.cal-grid .cal-card:nth-child(3){animation-delay:390ms}
+.quote-grid .quote-card:nth-child(3){animation-delay:390ms}
+.cal-grid .cal-card:nth-child(4){animation-delay:510ms}
+.quote-grid .quote-card:nth-child(4){animation-delay:510ms}
+.cal-grid .cal-card:nth-child(5){animation-delay:630ms}
+.quote-grid .quote-card:nth-child(5){animation-delay:630ms}
+.cal-grid .cal-card:nth-child(6){animation-delay:750ms}
+.quote-grid .quote-card:nth-child(6){animation-delay:750ms}
+.case-list .case-card:nth-child(1){animation-delay:150ms}
+.case-list .case-card:nth-child(2){animation-delay:260ms}
+.case-list .case-card:nth-child(3){animation-delay:370ms}
+.case-list .case-card:nth-child(4){animation-delay:480ms}
+.case-list .case-card:nth-child(5){animation-delay:590ms}
+.case-list .case-card:nth-child(6){animation-delay:700ms}
+.case-list .case-card:nth-child(7){animation-delay:810ms}
+.case-list .case-card:nth-child(8){animation-delay:920ms}
+
+/* Landing */
+.hero{animation:none}
+.hero>*{animation:riseBlur 1.15s var(--ease) backwards}
+.hero-cta .btn{animation:popIn .95s var(--ease) backwards}
+.hero-stats button{animation:riseBlur 1.05s var(--ease) backwards}
+.l-foot{animation:riseBlur 1.15s var(--ease) 1.15s backwards}
+/* Overlays: children appear one by one */
+.modal-sheet>*,.drawer>*,.confirm-sheet>*{animation:riseBlur .85s var(--ease) backwards}
+.inbox-list>*,.search-results>*,.profile-menu>button,.setting-rows>*,.help-list>*,.detail-dl>div{animation:riseBlur .8s var(--ease) backwards}
+.search-quick button{animation:popIn .8s var(--ease) backwards}
+/* Gentle hover/press everywhere */
+.btn,.circle-btn,.rail-btn,.mini-chip,.avatar-btn{transition:transform .55s var(--ease),background .55s,color .55s,box-shadow .55s}
+.btn:hover{transform:translateY(-2px)} .btn:active{transform:scale(.96)}
+.circle-btn:hover,.rail-btn:hover{transform:scale(1.07)} .circle-btn:active,.rail-btn:active{transform:scale(.93)}
+.kpis>button:hover{transform:translateY(-5px)}
+
+.hero>*:nth-child(1){animation-delay:100ms}
+.hero>*:nth-child(2){animation-delay:260ms}
+.hero>*:nth-child(3){animation-delay:420ms}
+.hero>*:nth-child(4){animation-delay:580ms}
+.hero>*:nth-child(5){animation-delay:740ms}
+.hero-cta .btn:nth-child(1){animation-delay:620ms}
+.hero-cta .btn:nth-child(2){animation-delay:760ms}
+.hero-stats button:nth-child(1){animation-delay:700ms}
+.hero-stats button:nth-child(2){animation-delay:850ms}
+.hero-stats button:nth-child(3){animation-delay:1000ms}
+.hero-stats button:nth-child(4){animation-delay:1150ms}
+.modal-sheet>*:nth-child(1){animation-delay:80ms}
+.modal-sheet>*:nth-child(2){animation-delay:160ms}
+.modal-sheet>*:nth-child(3){animation-delay:240ms}
+.modal-sheet>*:nth-child(4){animation-delay:320ms}
+.modal-sheet>*:nth-child(5){animation-delay:400ms}
+.modal-sheet>*:nth-child(6){animation-delay:480ms}
+.modal-sheet>*:nth-child(7){animation-delay:560ms}
+.modal-sheet>*:nth-child(8){animation-delay:640ms}
+.drawer>*:nth-child(1){animation-delay:80ms}
+.drawer>*:nth-child(2){animation-delay:160ms}
+.drawer>*:nth-child(3){animation-delay:240ms}
+.drawer>*:nth-child(4){animation-delay:320ms}
+.drawer>*:nth-child(5){animation-delay:400ms}
+.drawer>*:nth-child(6){animation-delay:480ms}
+.drawer>*:nth-child(7){animation-delay:560ms}
+.drawer>*:nth-child(8){animation-delay:640ms}
+.confirm-sheet>*:nth-child(1){animation-delay:80ms}
+.confirm-sheet>*:nth-child(2){animation-delay:160ms}
+.confirm-sheet>*:nth-child(3){animation-delay:240ms}
+.confirm-sheet>*:nth-child(4){animation-delay:320ms}
+.confirm-sheet>*:nth-child(5){animation-delay:400ms}
+.confirm-sheet>*:nth-child(6){animation-delay:480ms}
+.confirm-sheet>*:nth-child(7){animation-delay:560ms}
+.confirm-sheet>*:nth-child(8){animation-delay:640ms}
+.inbox-list>*:nth-child(1){animation-delay:60ms}
+.inbox-list>*:nth-child(2){animation-delay:135ms}
+.inbox-list>*:nth-child(3){animation-delay:210ms}
+.inbox-list>*:nth-child(4){animation-delay:285ms}
+.inbox-list>*:nth-child(5){animation-delay:360ms}
+.inbox-list>*:nth-child(6){animation-delay:435ms}
+.inbox-list>*:nth-child(7){animation-delay:510ms}
+.inbox-list>*:nth-child(8){animation-delay:585ms}
+.search-results>*:nth-child(1){animation-delay:60ms}
+.search-results>*:nth-child(2){animation-delay:135ms}
+.search-results>*:nth-child(3){animation-delay:210ms}
+.search-results>*:nth-child(4){animation-delay:285ms}
+.search-results>*:nth-child(5){animation-delay:360ms}
+.search-results>*:nth-child(6){animation-delay:435ms}
+.search-results>*:nth-child(7){animation-delay:510ms}
+.search-results>*:nth-child(8){animation-delay:585ms}
+.profile-menu>button:nth-child(1){animation-delay:60ms}
+.profile-menu>button:nth-child(2){animation-delay:135ms}
+.profile-menu>button:nth-child(3){animation-delay:210ms}
+.profile-menu>button:nth-child(4){animation-delay:285ms}
+.profile-menu>button:nth-child(5){animation-delay:360ms}
+.profile-menu>button:nth-child(6){animation-delay:435ms}
+.profile-menu>button:nth-child(7){animation-delay:510ms}
+.profile-menu>button:nth-child(8){animation-delay:585ms}
+.setting-rows>*:nth-child(1){animation-delay:60ms}
+.setting-rows>*:nth-child(2){animation-delay:135ms}
+.setting-rows>*:nth-child(3){animation-delay:210ms}
+.setting-rows>*:nth-child(4){animation-delay:285ms}
+.setting-rows>*:nth-child(5){animation-delay:360ms}
+.setting-rows>*:nth-child(6){animation-delay:435ms}
+.setting-rows>*:nth-child(7){animation-delay:510ms}
+.setting-rows>*:nth-child(8){animation-delay:585ms}
+.help-list>*:nth-child(1){animation-delay:60ms}
+.help-list>*:nth-child(2){animation-delay:135ms}
+.help-list>*:nth-child(3){animation-delay:210ms}
+.help-list>*:nth-child(4){animation-delay:285ms}
+.help-list>*:nth-child(5){animation-delay:360ms}
+.help-list>*:nth-child(6){animation-delay:435ms}
+.help-list>*:nth-child(7){animation-delay:510ms}
+.help-list>*:nth-child(8){animation-delay:585ms}
+.detail-dl>div:nth-child(1){animation-delay:60ms}
+.detail-dl>div:nth-child(2){animation-delay:135ms}
+.detail-dl>div:nth-child(3){animation-delay:210ms}
+.detail-dl>div:nth-child(4){animation-delay:285ms}
+.detail-dl>div:nth-child(5){animation-delay:360ms}
+.detail-dl>div:nth-child(6){animation-delay:435ms}
+.detail-dl>div:nth-child(7){animation-delay:510ms}
+.detail-dl>div:nth-child(8){animation-delay:585ms}
+.search-quick button:nth-child(1){animation-delay:150ms}
+.search-quick button:nth-child(2){animation-delay:240ms}
+.search-quick button:nth-child(3){animation-delay:330ms}
+.search-quick button:nth-child(4){animation-delay:420ms}
+
+/* Mobile: screens, cards, chips, calendar days stagger in */
+.m-title{animation:riseBlur 1.05s var(--ease) backwards}
+.m-project{animation:riseBlur 1.1s var(--ease) .2s backwards}
+.m-project.behind{animation:riseBehind 1.1s var(--ease) .5s backwards}
+.m-avatars>*{animation:popIn .9s var(--ease) backwards}
+.m-stats>div{animation:riseBlur .95s var(--ease) backwards}
+.m-case-card{animation:riseBlur 1.1s var(--ease) .25s backwards}
+.m-chip{animation:riseBlur .95s var(--ease) backwards}
+.m-pill{animation:riseBlur .95s var(--ease) backwards}
+.m-strip .circle-btn{animation:popIn .85s var(--ease) backwards}
+.m-assign-row{animation:riseBlur .95s var(--ease) backwards}
+.m-cal-card{animation:riseBlur 1.1s var(--ease) .35s backwards}
+.m-day{animation:popIn .7s var(--ease) backwards}
+.m-dock .circle-btn{animation:popIn .85s var(--ease) backwards}
+.m-fab-menu button{animation:riseBlur .8s var(--ease) backwards}
+.m-home-head>*,.m-top>*{animation:fadeDown .9s var(--ease) backwards}
+
+.m-avatars>*:nth-child(1){animation-delay:450ms}
+.m-avatars>*:nth-child(2){animation-delay:560ms}
+.m-avatars>*:nth-child(3){animation-delay:670ms}
+.m-avatars>*:nth-child(4){animation-delay:780ms}
+.m-avatars>*:nth-child(5){animation-delay:890ms}
+.m-avatars>*:nth-child(6){animation-delay:1000ms}
+.m-stats>div:nth-child(1){animation-delay:750ms}
+.m-stats>div:nth-child(2){animation-delay:890ms}
+.m-stats>div:nth-child(3){animation-delay:1030ms}
+.m-stats>div:nth-child(4){animation-delay:1170ms}
+.m-chips .m-chip:nth-child(1){animation-delay:550ms}
+.m-pills .m-pill:nth-child(1){animation-delay:800ms}
+.m-chips .m-chip:nth-child(2){animation-delay:710ms}
+.m-pills .m-pill:nth-child(2){animation-delay:960ms}
+.m-chips .m-chip:nth-child(3){animation-delay:870ms}
+.m-pills .m-pill:nth-child(3){animation-delay:1120ms}
+.m-strip .circle-btn:nth-child(1){animation-delay:150ms}
+.m-strip .circle-btn:nth-child(2){animation-delay:240ms}
+.m-strip .circle-btn:nth-child(3){animation-delay:330ms}
+.m-strip .circle-btn:nth-child(4){animation-delay:420ms}
+.m-strip .circle-btn:nth-child(5){animation-delay:510ms}
+.m-strip .circle-btn:nth-child(6){animation-delay:600ms}
+.m-screen .m-assign-row:nth-of-type(1){animation-delay:300ms}
+.m-screen .m-assign-row:nth-of-type(2){animation-delay:470ms}
+.m-screen .m-assign-row:nth-of-type(3){animation-delay:640ms}
+.m-cal-grid .m-day:nth-child(1){animation-delay:500ms}
+.m-cal-grid .m-day:nth-child(2){animation-delay:528ms}
+.m-cal-grid .m-day:nth-child(3){animation-delay:556ms}
+.m-cal-grid .m-day:nth-child(4){animation-delay:584ms}
+.m-cal-grid .m-day:nth-child(5){animation-delay:612ms}
+.m-cal-grid .m-day:nth-child(6){animation-delay:640ms}
+.m-cal-grid .m-day:nth-child(7){animation-delay:668ms}
+.m-cal-grid .m-day:nth-child(8){animation-delay:696ms}
+.m-cal-grid .m-day:nth-child(9){animation-delay:724ms}
+.m-cal-grid .m-day:nth-child(10){animation-delay:752ms}
+.m-cal-grid .m-day:nth-child(11){animation-delay:780ms}
+.m-cal-grid .m-day:nth-child(12){animation-delay:808ms}
+.m-cal-grid .m-day:nth-child(13){animation-delay:836ms}
+.m-cal-grid .m-day:nth-child(14){animation-delay:864ms}
+.m-cal-grid .m-day:nth-child(15){animation-delay:892ms}
+.m-cal-grid .m-day:nth-child(16){animation-delay:920ms}
+.m-cal-grid .m-day:nth-child(17){animation-delay:948ms}
+.m-cal-grid .m-day:nth-child(18){animation-delay:976ms}
+.m-cal-grid .m-day:nth-child(19){animation-delay:1004ms}
+.m-cal-grid .m-day:nth-child(20){animation-delay:1032ms}
+.m-cal-grid .m-day:nth-child(21){animation-delay:1060ms}
+.m-cal-grid .m-day:nth-child(22){animation-delay:1088ms}
+.m-cal-grid .m-day:nth-child(23){animation-delay:1116ms}
+.m-cal-grid .m-day:nth-child(24){animation-delay:1144ms}
+.m-cal-grid .m-day:nth-child(25){animation-delay:1172ms}
+.m-cal-grid .m-day:nth-child(26){animation-delay:1200ms}
+.m-cal-grid .m-day:nth-child(27){animation-delay:1228ms}
+.m-cal-grid .m-day:nth-child(28){animation-delay:1256ms}
+.m-cal-grid .m-day:nth-child(29){animation-delay:1284ms}
+.m-cal-grid .m-day:nth-child(30){animation-delay:1312ms}
+.m-cal-grid .m-day:nth-child(31){animation-delay:1340ms}
+.m-cal-grid .m-day:nth-child(32){animation-delay:1368ms}
+.m-cal-grid .m-day:nth-child(33){animation-delay:1396ms}
+.m-cal-grid .m-day:nth-child(34){animation-delay:1424ms}
+.m-cal-grid .m-day:nth-child(35){animation-delay:1452ms}
+.m-cal-grid .m-day:nth-child(36){animation-delay:1480ms}
+.m-cal-grid .m-day:nth-child(37){animation-delay:1508ms}
+.m-cal-grid .m-day:nth-child(38){animation-delay:1536ms}
+.m-dock .circle-btn:nth-child(1){animation-delay:450ms}
+.m-dock .circle-btn:nth-child(2){animation-delay:560ms}
+.m-dock .circle-btn:nth-child(3){animation-delay:670ms}
+.m-fab-menu button:nth-child(1){animation-delay:0ms}
+.m-fab-menu button:nth-child(2){animation-delay:70ms}
+.m-fab-menu button:nth-child(3){animation-delay:140ms}
+.m-fab-menu button:nth-child(4){animation-delay:210ms}
+.m-fab-menu button:nth-child(5){animation-delay:280ms}
+.m-fab-menu button:nth-child(6){animation-delay:350ms}
+.m-fab-menu button:nth-child(7){animation-delay:420ms}
+
+/* Fast mode + reduced motion: no stagger delays left behind */
+.shell.fast *, .shell.fast *::before, .shell.fast *::after{animation-delay:0s!important}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-delay:0s!important}
+  .bar i,.meter i{transform:scaleX(1)!important}
+  .donut{--pie-a:34%;--pie-b:67%}
+}
+
+.kpis .count-num,.hero-stats .count-num,.m-stats .count-num,.bar-row .count-num{display:inline;color:inherit}

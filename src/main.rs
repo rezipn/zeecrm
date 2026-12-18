@@ -12,6 +12,52 @@ fn measure_active_nav(nav: &HtmlElement, pill: RwSignal<(i32, i32, bool)>) {
     }
 }
 
+/// Slow ease-out number count-up (Reports KPI, hero, mobile stats).
+/// Jumps straight to the final value under prefers-reduced-motion or fast mode.
+#[component]
+fn CountUp(target: i32, #[prop(optional)] delay_ms: i32, #[prop(optional)] comma: bool) -> impl IntoView {
+    let val = RwSignal::new(0i32);
+    Effect::new(move |_| {
+        let Some(win) = leptos::web_sys::window() else { val.set(target); return };
+        let reduced = win.match_media("(prefers-reduced-motion: reduce)")
+            .ok().flatten().map(|m| m.matches()).unwrap_or(false);
+        let fast = win.document()
+            .and_then(|d| d.query_selector(".shell.fast").ok().flatten()).is_some();
+        if reduced || fast { val.set(target); return; }
+        let frame = std::rc::Rc::new(std::cell::Cell::new(0i32));
+        let handle = std::rc::Rc::new(std::cell::Cell::new(0i32));
+        let (frame2, handle2) = (frame.clone(), handle.clone());
+        let tick = Closure::wrap(Box::new(move || {
+            let f = frame2.get() + 1;
+            frame2.set(f);
+            let t = (f as f64 / 105.0).min(1.0); // ~1.7s at 16ms ticks
+            let eased = 1.0 - (1.0 - t).powi(3);
+            val.set((target as f64 * eased).round() as i32);
+            if t >= 1.0 {
+                if let Some(w) = leptos::web_sys::window() {
+                    w.clear_interval_with_handle(handle2.get());
+                }
+            }
+        }) as Box<dyn FnMut()>);
+        let start = Closure::once_into_js(move || {
+            if let Some(w) = leptos::web_sys::window() {
+                if let Ok(id) = w.set_interval_with_callback_and_timeout_and_arguments_0(
+                    tick.as_ref().unchecked_ref(), 16) {
+                    handle.set(id);
+                }
+            }
+            tick.forget();
+        });
+        let _ = win.set_timeout_with_callback_and_timeout_and_arguments_0(
+            start.unchecked_ref(), delay_ms.max(0));
+    });
+    view!{ <span class="count-num">{move || {
+        let v = val.get();
+        if comma && v >= 1000 { format!("{},{}", v / 1000, format!("{:03}", v % 1000)) }
+        else { v.to_string() }
+    }}</span> }
+}
+
 // ZeeCRM — Rust + Leptos (CSR) + WebAssembly. Original brand, dummy data only.
 // Visual revision follows Rezi's detailed reference prompt, implemented in
 // Leptos/CSS (not React) per his earlier instruction to keep Rust.
@@ -312,9 +358,9 @@ fn App() -> impl IntoView {
               <button class="btn ghost big" on:click=go("opportunities")>"Lihat Pipeline"</button>
             </div>
             <div class="hero-stats">
-              <button on:click=go("leads")><b>"8"</b><span>"Pelanggan dummy"</span></button>
-              <button on:click=go("opportunities")><b>"Rp786 jt"</b><span>"Pipeline peluang"</span></button>
-              <button on:click=go("cases")><b>"6"</b><span>"Cases aktif"</span></button>
+              <button on:click=go("leads")><b><CountUp target=8 delay_ms=650/></b><span>"Pelanggan dummy"</span></button>
+              <button on:click=go("opportunities")><b>"Rp"<CountUp target=786 delay_ms=800/>" jt"</b><span>"Pipeline peluang"</span></button>
+              <button on:click=go("cases")><b><CountUp target=6 delay_ms=950/></b><span>"Cases aktif"</span></button>
               <button on:click=move|_| open("help",0)><b>"Rust"</b><span>"Leptos + WASM"</span></button>
             </div>
           </section>
@@ -472,15 +518,15 @@ fn App() -> impl IntoView {
                     <button class="btn dark" on:click=move|_| open("report",0)>"Detail Laporan"</button>
                   </div></div>
                   <div class="kpis">
-                    <button on:click=go("opportunities")><span>"Pipeline"</span><b>"Rp786 jt"</b><small>"+18% bulan ini"</small></button>
-                    <button on:click=go("opportunities")><span>"Won"</span><b>"Rp45 jt"</b><small>"1 peluang"</small></button>
-                    <button on:click=go("cases")><span>"Cases aktif"</span><b>"5"</b><small>"2 prioritas tinggi"</small></button>
-                    <button on:click=go("calendar")><span>"Follow-up"</span><b>"92%"</b><small>"tepat waktu"</small></button>
+                    <button on:click=go("opportunities")><span>"Pipeline"</span><b>"Rp"<CountUp target=786 delay_ms=350/>" jt"</b><small>"+18% bulan ini"</small></button>
+                    <button on:click=go("opportunities")><span>"Won"</span><b>"Rp"<CountUp target=45 delay_ms=500/>" jt"</b><small>"1 peluang"</small></button>
+                    <button on:click=go("cases")><span>"Cases aktif"</span><b><CountUp target=5 delay_ms=650/></b><small>"2 prioritas tinggi"</small></button>
+                    <button on:click=go("calendar")><span>"Follow-up"</span><b><CountUp target=92 delay_ms=800/>"%"</b><small>"tepat waktu"</small></button>
                   </div>
                   <div class="split">
                     <div class="panel"><h3>"Pipeline per Tahap"</h3>
                       {STAGES.into_iter().enumerate().map(|(i,s)| { let w=[18,32,55,78,100][i]; view!{
-                        <button class="bar-row" on:click=go("opportunities")><span>{s}</span><div class="bar"><i style=format!("width:{}%",w)></i></div><b>{format!("{}%",w)}</b></button> }}).collect_view()}
+                        <button class="bar-row" on:click=go("opportunities")><span>{s}</span><div class="bar"><i style=format!("width:{}%",w)></i></div><b><CountUp target=w delay_ms=(750+i as i32*190)/>"%"</b></button> }}).collect_view()}
                     </div>
                     <div class="panel"><h3>"Cases per Prioritas"</h3>
                       <div class="donut-wrap"><button class="donut" aria-label="Lihat cases" on:click=go("cases")></button><ul><li class="clickable" on:click=move|_| open("know",1)><i class="dot blue"></i>"Sedang 2"</li><li><i class="dot pink"></i>"Tinggi 2"</li><li><i class="dot grey"></i>"Rendah 2"</li></ul></div>
@@ -837,8 +883,8 @@ fn App() -> impl IntoView {
                 <p class="m-alloc-label">"Task allocation"</p>
                 <div class="m-segments"><i class="seg blue"></i><i class="seg yellow"></i><i class="seg orange"></i><i class="seg red"></i></div>
                 <div class="m-stats">
-                  <div><b class="count">"134"<small>" hrs."</small></b><span>"Lead time"</span></div>
-                  <div><b class="count">"12,310"<small>" $"</small></b><span>"Development budget"</span></div>
+                  <div><b class="count"><CountUp target=134 delay_ms=600/><small>" hrs."</small></b><span>"Lead time"</span></div>
+                  <div><b class="count"><CountUp target=12310 delay_ms=750 comma=true/><small>" $"</small></b><span>"Development budget"</span></div>
                   <div><b class="count"><Icon name="user"/>" 5"</b><span>"Team members"</span></div>
                   <div><b class="count">"2"</b><span>"Iterations"</span></div>
                 </div>
@@ -853,7 +899,7 @@ fn App() -> impl IntoView {
                 </div>
                 <p class="m-alloc-label">"Task allocation"</p>
                 <div class="m-behind-foot"><span class="m-segments small"><i class="seg blue"></i><i class="seg yellow"></i><i class="seg red"></i></span>
-                <b>"42,110 $"</b></div>
+                <b><CountUp target=42110 delay_ms=1000 comma=true/>" $"</b></div>
               </article>
 
               {move || if fab_open.get() { view!{
