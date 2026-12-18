@@ -1,4 +1,16 @@
 use leptos::prelude::*;
+use leptos::wasm_bindgen::{closure::Closure, JsCast};
+use leptos::web_sys::HtmlElement;
+
+/// Measure the active nav button's real geometry so the sliding pill sits
+/// exactly behind its label (never covering the text).
+fn measure_active_nav(nav: &HtmlElement, pill: RwSignal<(i32, i32, bool)>) {
+    if let Ok(Some(btn)) = nav.query_selector("button.active") {
+        if let Ok(el) = btn.dyn_into::<HtmlElement>() {
+            pill.set((el.offset_left(), el.offset_width(), true));
+        }
+    }
+}
 
 // ZeeCRM — Rust + Leptos (CSR) + WebAssembly. Original brand, dummy data only.
 // Visual revision follows Rezi's detailed reference prompt, implemented in
@@ -118,12 +130,36 @@ fn App() -> impl IntoView {
     let cal_picking = RwSignal::new(false);
     let mobile = RwSignal::new(0usize); // 0 home, 1 cases, 2 schedule
     let fab_open = RwSignal::new(false);
+    // Inbox / notification dropdown panel ("mail" | "bell"), dots clear once opened.
+    let panel = RwSignal::new(None::<&'static str>);
+    let mail_read = RwSignal::new(false);
+    let bell_read = RwSignal::new(false);
+    // Sliding nav pill geometry: (left px, width px, measured?)
+    let pill = RwSignal::new((0i32, 0i32, false));
+    let nav_ref = NodeRef::<leptos::html::Nav>::new();
+    // Measure on mount, again after webfont settles, and on window resize.
+    Effect::new(move |_| {
+        if let Some(nav) = nav_ref.get() {
+            measure_active_nav(&nav, pill);
+            let nav2 = nav.clone();
+            let once = Closure::once_into_js(move || measure_active_nav(&nav2, pill));
+            if let Some(win) = leptos::web_sys::window() {
+                let _ = win.set_timeout_with_callback_and_timeout_and_arguments_0(
+                    once.unchecked_ref(), 800);
+                let nav3 = nav.clone();
+                let on_resize = Closure::wrap(Box::new(move || {
+                    measure_active_nav(&nav3, pill);
+                }) as Box<dyn FnMut()>);
+                let _ = win.add_event_listener_with_callback(
+                    "resize", on_resize.as_ref().unchecked_ref());
+                on_resize.forget();
+            }
+        }
+    });
 
     let go = move |p:&str| { let p=p.to_string(); move |_| page.set(p.clone()) };
     let nav: [(&str,&str);7] = [("journeys","Relationship"),("opportunities","Opportunities"),("leads","Leads"),("calendar","Calendar"),("cases","Cases"),("reports","Reports"),("quotes","Quotes")];
-    let nav_idx = move || nav.iter().position(|(p,_)| page.get()==*p).unwrap_or(0);
-    // Approx pill geometry per nav item (left %, width %) for the sliding indicator.
-    let pill_geo: [(f64,f64);7] = [(0.0,17.8),(18.2,17.6),(36.2,9.4),(46.0,12.2),(58.6,10.0),(69.0,11.6),(81.0,11.2)];
+    // Pill geometry is measured from the real buttons (see measure_active_nav).
 
     let toggle_task = move |i:usize| move |_| tasks.update(|v| v[i]=!v[i]);
     let task_cls = move |i:usize| move || if tasks.get()[i] { "task-label active" } else { "task-label muted" };
@@ -175,7 +211,7 @@ fn App() -> impl IntoView {
         <div class="app">
           <aside class="rail" aria-label="Sidebar">
             {rail.into_iter().enumerate().map(|(i,(icon,label,target))| view!{
-              <button class="rail-btn" style=format!("animation-delay:{}ms",i*60) data-label=label aria-label=label on:click=go(target)>
+              <button class="rail-btn" style=format!("animation-delay:{}ms",i*110) data-label=label aria-label=label on:click=go(target)>
                 <Icon name=icon/>
                 {if icon=="alert" { view!{<i class="dot-badge"></i>}.into_any() } else { view!{<span></span>}.into_any() }}
               </button>
@@ -190,17 +226,31 @@ fn App() -> impl IntoView {
           <main class="main">
             <header class="topbar">
               <button class="logo-btn" aria-label="ZeeCRM home" on:click=go("landing")><Logo/></button>
-              <nav class="topnav" aria-label="Main">
-                <span class="nav-pill" style=move|| { let (l,w)=pill_geo[nav_idx()]; format!("left:{}%;width:{}%",l,w) }></span>
+              <nav class="topnav" aria-label="Main" node_ref=nav_ref>
+                <span class="nav-pill" style=move|| { let (l,w,ready)=pill.get();
+                  format!("left:{}px;width:{}px;opacity:{}", l, w, if ready {1} else {0}) }></span>
                 {nav.into_iter().map(|(p,label)| {
                   let active = move || page.get()==p;
-                  view!{ <button class:active=active on:click=go(p)>{label}</button> }
+                  view!{ <button class:active=active on:click=move|ev| {
+                    if let Some(t) = ev.current_target() {
+                      if let Ok(el) = t.dyn_into::<HtmlElement>() {
+                        pill.set((el.offset_left(), el.offset_width(), true));
+                      }
+                    }
+                    page.set(p.to_string());
+                  }>{label}</button> }
                 }).collect_view()}
               </nav>
               <div class="top-actions">
                 <button class="circle-btn" aria-label="Search" on:click=go("leads")><Icon name="search"/></button>
-                <button class="circle-btn" aria-label="Mail" on:click=move|_| toast.set("3 email pelanggan belum dibaca (demo)".into())><Icon name="mail"/><i class="dot-badge"></i></button>
-                <button class="circle-btn" aria-label="Notifications" on:click=move|_| toast.set("2 cases mendekati SLA (demo)".into())><Icon name="bell"/><i class="dot-badge"></i></button>
+                <button class="circle-btn" aria-label="Mail" on:click=move|_| {
+                  mail_read.set(true);
+                  panel.update(|v| *v = if *v==Some("mail") { None } else { Some("mail") });
+                }><Icon name="mail"/>{move|| if mail_read.get() { view!{<span></span>}.into_any() } else { view!{<i class="dot-badge"></i>}.into_any() }}</button>
+                <button class="circle-btn" aria-label="Notifications" on:click=move|_| {
+                  bell_read.set(true);
+                  panel.update(|v| *v = if *v==Some("bell") { None } else { Some("bell") });
+                }><Icon name="bell"/>{move|| if bell_read.get() { view!{<span></span>}.into_any() } else { view!{<i class="dot-badge"></i>}.into_any() }}</button>
                 <Avatar name="Rezi Palifta" color="#10141A"/>
               </div>
             </header>
@@ -324,7 +374,7 @@ fn App() -> impl IntoView {
                       <h2 class="panel-title">"New Case Management"</h2>
                       <div class="notch" aria-label="Team">
                         {group.into_iter().enumerate().map(|(i,(n,col,b,k))| view!{
-                          <span class="notch-avatar" style=format!("animation-delay:{}ms",200+i*70)>
+                          <span class="notch-avatar" style=format!("animation-delay:{}ms",300+i*110)>
                             <Avatar name=n color=col badge=(b,k)/>
                           </span>
                         }).collect_view()}
@@ -351,7 +401,7 @@ fn App() -> impl IntoView {
                         {[(592,304),(620,58),(592,386),(620,140),(620,304),(620,386)].into_iter().map(|(x,y)| view!{<circle class="port red" cx=x cy=y r="4"/>}).collect_view()}
                       </svg>
 
-                      <div class="jcol" style="animation-delay:80ms">
+                      <div class="jcol" style="animation-delay:140ms">
                         <div class="jcard tall">
                           <div class="alloc" on:click=toggle_task(0)>
                             <div class="alloc-top"><Avatar name="Sari Wulandari" color="#83A2DB" size="md"/>
@@ -368,7 +418,7 @@ fn App() -> impl IntoView {
                         <p class="col-caption">"Case Allocation"</p>
                       </div>
 
-                      <div class="jcol" style="animation-delay:200ms">
+                      <div class="jcol" style="animation-delay:320ms">
                         <div class="jcard rows">
                           {[("Rina Amelia","#E8B86D","Identify Issue Category",2,true),
                             ("Andi Pratama","#7FBF9E","Identify Issue Severity",3,true),
@@ -376,7 +426,7 @@ fn App() -> impl IntoView {
                             ("Intan Permata","#5B74A8","Allocate to Resolution Team",5,false),
                             ("Fajar Nugroho","#10141A","Advise Customer of Resolution estimate",6,false)]
                             .into_iter().enumerate().map(|(r,(n,col,label,idx,checked))| view!{
-                            <div class="task-row" style=format!("animation-delay:{}ms",260+r*70) on:click=toggle_task(idx)>
+                            <div class="task-row" style=format!("animation-delay:{}ms",380+r*110) on:click=toggle_task(idx)>
                               <Avatar name=n color=col size="md"/>
                               <p class=task_cls(idx)>{label}</p>
                               {if checked { view!{<span class="row-tools"><Icon name="checkcheck"/><button class="circle-btn outline sm" aria-label="Schedule task"><Icon name="cal"/></button></span>}.into_any() }
@@ -387,27 +437,27 @@ fn App() -> impl IntoView {
                         <p class="col-caption">"Issue Identification"</p>
                       </div>
 
-                      <div class="jcol" style="animation-delay:320ms">
+                      <div class="jcol" style="animation-delay:500ms">
                         <div class="jcard rows">
-                          <div class="task-row" style="animation-delay:330ms" on:click=toggle_task(7)>
+                          <div class="task-row" style="animation-delay:520ms" on:click=toggle_task(7)>
                             <button class="plus-circle" aria-label="Add dependency task" on:click=move|ev| { ev.stop_propagation(); extra.update(|v| *v=(*v+1).min(3)); toast.set("Tugas placeholder ditambahkan".into()); }><Icon name="plus"/></button>
                             <p class=task_cls(7)>"Identify Issue Dependencies"</p>
                           </div>
-                          <div class="task-row" style="animation-delay:400ms" on:click=toggle_task(8)>
+                          <div class="task-row" style="animation-delay:630ms" on:click=toggle_task(8)>
                             <button class="plus-circle" aria-label="Add resolution task" on:click=move|ev| { ev.stop_propagation(); extra.update(|v| *v=(*v+1).min(3)); toast.set("Tugas placeholder ditambahkan".into()); }><Icon name="plus"/></button>
                             <p class=task_cls(8)>"Identify Issue Resolution"</p>
                           </div>
-                          <div class="task-row" style="animation-delay:470ms" on:click=toggle_task(9)>
+                          <div class="task-row" style="animation-delay:740ms" on:click=toggle_task(9)>
                             <Avatar name="Rudi Hartono" color="#CE6969" size="md"/>
                             <p class=task_cls(9)>"Estimate Resolution Time"</p>
                             <button class="dots-btn" aria-label="Task options"><Icon name="dots"/></button>
                           </div>
-                          <div class="task-row" style="animation-delay:540ms" on:click=toggle_task(10)>
+                          <div class="task-row" style="animation-delay:850ms" on:click=toggle_task(10)>
                             <Avatar name="Rina Amelia" color="#E8B86D" size="md"/>
                             <p class=task_cls(10)>"Advise Customer of Resolution Estimate"</p>
                             <button class="dots-btn" aria-label="Task options"><Icon name="dots"/></button>
                           </div>
-                          <div class="task-row" style="animation-delay:610ms" on:click=toggle_task(11)>
+                          <div class="task-row" style="animation-delay:960ms" on:click=toggle_task(11)>
                             <button class="plus-circle" aria-label="Add resolved task" on:click=move|ev| { ev.stop_propagation(); extra.update(|v| *v=(*v+1).min(3)); toast.set("Tugas placeholder ditambahkan".into()); }><Icon name="plus"/></button>
                             <p class=task_cls(11)>"Advise Customer Issue Resolved"</p>
                           </div>
@@ -419,7 +469,7 @@ fn App() -> impl IntoView {
                         <p class="col-caption">"Technical Resolution"</p>
                       </div>
 
-                      <div class="jcol" style="animation-delay:440ms">
+                      <div class="jcol" style="animation-delay:680ms">
                         <div class="tiles">
                           <div class="tile black" style="--rot:-2deg;animation-delay:0s"><span class="tile-cursor"><Icon name="cursor"/></span>"Request Processing"</div>
                           <div class="tile" style="--rot:2deg;animation-delay:.7s">"Problem Resolution"</div>
@@ -458,6 +508,17 @@ fn App() -> impl IntoView {
                           }).collect_view()}
                         </tbody>
                       </table>
+                      <div class="knowledge-foot">
+                        <span class="mini-chip blue">"2 Executed"</span>
+                        <span class="mini-chip coral">"1 Scheduled"</span>
+                        <span class="mini-chip">"3 panduan minggu ini"</span>
+                        <p>"Panduan onboarding paling sering dibuka tim support (demo)."</p>
+                      </div>
+                      <ul class="ticket-activity">
+                        <li><i class="dot blue"></i><span><b>"Follow-up quote"</b>" — template WhatsApp + email untuk peluang Negosiasi"</span><time>"12x dibuka"</time></li>
+                        <li><i class="dot pink"></i><span><b>"Playbook SLA"</b>" — eskalasi case prioritas tinggi di bawah 2 jam"</span><time>"9x dibuka"</time></li>
+                        <li><i class="dot grey"></i><span><b>"Onboarding admin"</b>" — checklist akun, role, dan training cabang"</span><time>"7x dibuka"</time></li>
+                      </ul>
                     </div>
 
                     <div class="panel panel-blue tickets">
@@ -479,6 +540,16 @@ fn App() -> impl IntoView {
                           <span class="donut-label">"Active"</span>
                         </div>
                       </div>
+                      <div class="ticket-stats">
+                        <div><b>"12"</b><span>"Total tiket"</span></div>
+                        <div><b>"92%"</b><span>"Tepat SLA"</span></div>
+                        <div><b>"1,4 jam"</b><span>"Rata-rata respon"</span></div>
+                      </div>
+                      <ul class="ticket-activity">
+                        <li><i class="dot pink"></i><span><b>"Case #104"</b>" data stok tidak sinkron — sisa SLA 1 jam"</span><time>"Baru saja"</time></li>
+                        <li><i class="dot blue"></i><span><b>"Case #101"</b>" export Excel selesai ditangani Rezi"</span><time>"2 jam lalu"</time></li>
+                        <li><i class="dot grey"></i><span><b>"Training admin"</b>" Klinik Sehat Bersama terjadwal besok"</span><time>"Besok"</time></li>
+                      </ul>
                     </div>
                   </div>
                 </section>}.into_any(),
@@ -592,8 +663,14 @@ fn App() -> impl IntoView {
               <div class="m-home-head">
                 <Logo/>
                 <div class="m-top-right">
-                  <button class="circle-btn" aria-label="Mail"><Icon name="mail"/><i class="dot-badge"></i></button>
-                  <button class="circle-btn" aria-label="Notifications"><Icon name="bell"/><i class="dot-badge"></i></button>
+                  <button class="circle-btn" aria-label="Mail" on:click=move|_| {
+                    mail_read.set(true);
+                    panel.update(|v| *v = if *v==Some("mail") { None } else { Some("mail") });
+                  }><Icon name="mail"/>{move|| if mail_read.get() { view!{<span></span>}.into_any() } else { view!{<i class="dot-badge"></i>}.into_any() }}</button>
+                  <button class="circle-btn" aria-label="Notifications" on:click=move|_| {
+                    bell_read.set(true);
+                    panel.update(|v| *v = if *v==Some("bell") { None } else { Some("bell") });
+                  }><Icon name="bell"/>{move|| if bell_read.get() { view!{<span></span>}.into_any() } else { view!{<i class="dot-badge"></i>}.into_any() }}</button>
                   <Avatar name="Rezi Palifta" color="#10141A" size="md"/>
                 </div>
               </div>
@@ -662,6 +739,43 @@ fn App() -> impl IntoView {
             <button class="btn dark" on:click=move|_| toast.set("Follow-up demo dijadwalkan besok 09.00".into())>"Jadwalkan Follow-up"</button>
           </aside>
         </div>
+      })}
+      {move || panel.get().map(|kind| {
+        let is_mail = kind=="mail";
+        let items: [(&str,&str,&str,&str,&str);3] = if is_mail { [
+          ("Sari Wulandari","#83A2DB","Re: Quote ERP Produksi","Terima kasih, kami review minggu ini ya.","09.12"),
+          ("Budi Santoso","#CE6969","Jadwal demo dashboard","Besok jam 10 bisa? Tim gudang ikut.","Kemarin"),
+          ("Rina Amelia","#E8B86D","Minta tambah user HR","Tolong buatkan 2 akun admin cabang.","Kemarin"),
+        ] } else { [
+          ("Fajar Nugroho","#10141A","Case #104 mendekati SLA","Data stok tidak sinkron — sisa 1 jam.","Baru saja"),
+          ("Intan Permata","#5B74A8","Follow-up quote Q-2026-017","Belum ada balasan 3 hari.","2 jam lalu"),
+          ("Rudi Hartono","#CE6969","Peluang naik ke Negosiasi","Dashboard Logistik peluang 80%.","Kemarin"),
+        ] };
+        view!{
+        <div class="panel-backdrop" on:click=move|_| panel.set(None)>
+          <aside class="inbox-panel" role="dialog" aria-label=if is_mail {"Pesan"} else {"Notifikasi"}
+            on:click=move|ev| ev.stop_propagation()>
+            <header>
+              <div><h3>{if is_mail {"Pesan"} else {"Notifikasi"}}</h3>
+              <p>{if is_mail {"3 pesan pelanggan (demo)"} else {"3 notifikasi terbaru (demo)"}}</p></div>
+              <button class="circle-btn outline sm" aria-label="Tutup panel" on:click=move|_| panel.set(None)><Icon name="x"/></button>
+            </header>
+            <ul class="inbox-list">
+              {items.into_iter().enumerate().map(|(i,(n,col,title,desc,time))| view!{
+                <li style=format!("animation-delay:{}ms", i*110)>
+                  <Avatar name=n color=col size="md"/>
+                  <div class="inbox-body"><b>{title}</b><span>{n}" — "{desc}</span></div>
+                  <time>{time}</time>
+                </li>
+              }).collect_view()}
+            </ul>
+            <footer>
+              <button class="btn dark" on:click=move|_| { panel.set(None); page.set(if is_mail {"leads".into()} else {"cases".into()}); }>
+                {if is_mail {"Lihat Pelanggan"} else {"Lihat Cases"}}
+              </button>
+            </footer>
+          </aside>
+        </div>}
       })}
       {move || if toast.get().is_empty() { view!{<span></span>}.into_any() } else {
         view!{<div class="toast" on:click=move|_| toast.set(String::new())>{toast.get()}</div>}.into_any()
