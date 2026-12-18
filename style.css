@@ -1461,7 +1461,7 @@ tbody tr:nth-child(4){animation-delay:1540ms}
 .lz-footer-credit{position:relative;margin:30px 0 0;font-size:12.5px;color:rgba(16,20,26,.5)}
 .lz-footer-giant{position:relative;display:block;width:calc(100% + var(--lz-footer-pad-x) * 2);height:clamp(54px,8.5vw,114px);
   margin:18px calc(var(--lz-footer-pad-x) * -1) 0;
-  font:inherit;font-size:208px;font-weight:700;letter-spacing:-.035em;
+  font-family:'New Rocker',Lexend,sans-serif;font-size:208px;font-weight:400;letter-spacing:0;
   opacity:.5;
   filter:drop-shadow(0 10px 18px rgba(38,38,38,.35));
   user-select:none;pointer-events:none}
