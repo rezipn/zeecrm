@@ -5,7 +5,7 @@
   --muted:rgba(16,20,26,.45); --dark-card:#2B2B2D; --cal-coral:#F4817F; --cal-grey:#4A4A4D;
   --shadow:0 20px 50px -20px rgba(16,20,26,.18), inset 0 1px 0 rgba(255,255,255,.8);
   --ease:cubic-bezier(.22,1,.36,1);
-  --board-top:#EFF1F6; --board-bottom:rgba(220,227,241,.78); --trough:#DFE3EC;
+  --board-top:#EFF1F6; --board-bottom:rgba(220,227,241,.78); --trough:#E5E8F0;
 }
 *{box-sizing:border-box}
 html,body{margin:0;font-family:'Lufga','Lexend','Outfit',Inter,system-ui,sans-serif;color:var(--ink)}
@@ -83,14 +83,14 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
 
 /* Desktop shell */
 .app{display:flex;min-height:100vh;width:100%}
-.rail{position:sticky;top:0;height:100vh;align-self:flex-start;width:clamp(70px,4.4vw,88px);flex:none;display:flex;flex-direction:column;align-items:center;gap:12px;padding:116px 0 20px}
+.rail{position:sticky;top:0;z-index:80;height:100vh;align-self:flex-start;width:clamp(70px,4.4vw,88px);flex:none;display:flex;flex-direction:column;align-items:center;gap:12px;padding:116px 0 20px}
 .rail-btn{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.55);backdrop-filter:blur(12px);
   display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 12px 28px -14px rgba(16,20,26,.3);
   transition:transform .55s var(--ease),background .55s,color .55s;animation:rise 1s var(--ease) both}
 .rail-btn:hover{transform:scale(1.045)}.rail-btn:active{transform:scale(.96)}
 .rail-btn::after{content:attr(data-label);position:absolute;left:56px;top:50%;transform:translateY(-50%) translateX(-4px);
   background:var(--ink);color:#fff;font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;white-space:nowrap;
-  opacity:0;pointer-events:none;transition:.45s var(--ease);z-index:30}
+  opacity:0;pointer-events:none;transition:.45s var(--ease);z-index:90}
 .rail-btn:hover::after{opacity:1;transform:translateY(-50%)}
 .rail-spacer{flex:1}
 .rail-btn.theme{transition:transform .9s var(--ease),background .6s,color .6s}
@@ -130,8 +130,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
 /* Trough: page-coloured shape over the board's top edge, so the panel edge
    dips concavely around the avatar group like the reference. */
 .notch::before{content:"";position:absolute;left:50%;top:44px;transform:translateX(-50%);
-  width:calc(100% + 124px);height:46px;background:var(--trough);z-index:-1;
-  clip-path:path('M58 0 L542 0 C522 30 496 46 454 46 L146 46 C104 46 78 30 58 0 Z')}
+  width:calc(100% + 148px);height:34px;background:var(--trough);z-index:-1;
+  clip-path:path('M0 0 L624 0 C586 24 540 34 472 34 L152 34 C84 34 38 24 0 0 Z')}
 .notch-avatar{animation:popIn .95s var(--ease) both}
 .board-tools{display:flex;gap:10px;margin-left:auto}
 .board-tools .circle-btn{width:44px;height:44px}
