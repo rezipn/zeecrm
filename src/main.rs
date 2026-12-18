@@ -235,7 +235,7 @@ fn Logo() -> impl IntoView {
 
 #[component]
 fn App() -> impl IntoView {
-    let page = RwSignal::new("journeys".to_string());
+    let page = RwSignal::new("landing".to_string());
     let dark = RwSignal::new(false);
     let cust = RwSignal::new(customers());
     let opp = RwSignal::new(opps());
@@ -380,7 +380,7 @@ fn App() -> impl IntoView {
                   <div class="lz-mini-bars"><i style="height:38%"></i><i style="height:55%"></i><i style="height:47%"></i><i style="height:72%"></i><i style="height:92%"></i></div>
                 </div>
                 <div class="lz-float lz-float-photo">
-                  <img src="https://randomuser.me/api/portraits/women/44.jpg" alt=""
+                  <img src="sari.svg" alt="Foto dummy pelanggan"
                     on:error=move|ev| { if let Some(t)=ev.current_target() { if let Ok(el)=t.dyn_into::<HtmlElement>() { let _=el.set_attribute("style","display:none"); } } }/>
                   <div><b>"Sari Wulandari"</b><span>"PT Nusantara Garment · dummy"</span></div>
                 </div>
@@ -455,10 +455,52 @@ fn App() -> impl IntoView {
             <button class="lz-btn white big" on:click=go("journeys")>"Masuk Dashboard Demo →"</button>
           </section>
 
-          <footer class="lz-foot">
-            <span class="lz-logo-pill"><Logo/></span>
-            <span>"Custom CRM mulai dari kebutuhan timmu · Semarang / remote · Demo portfolio, data dummy · Foto latar: Pawel Czerwinski / Unsplash"</span>
-            <button class="lz-btn white" on:click=go("journeys")>"Coba Demo"</button>
+          <footer class="lz-footer reveal">
+            <div class="lz-footer-grid">
+              <div class="lz-footer-brand"><Logo/></div>
+              <nav class="lz-footer-col" aria-label="Navigation">
+                <h4>"NAVIGATION"</h4>
+                <button on:click=go("landing")>"Home"</button>
+                <button on:click=go("journeys")>"Dashboard Demo"</button>
+                <button on:click=go("leads")>"Leads & Pelanggan"</button>
+                <button on:click=go("reports")>"Reports"</button>
+                <a href="https://rezipn.github.io/porto-rezi/" target="_blank" rel="noopener noreferrer">"Portfolio Rezi ↗"</a>
+              </nav>
+              <nav class="lz-footer-col" aria-label="Privacy">
+                <h4>"PRIVACY"</h4>
+                <button on:click=move|_| open("help",0)>"Privacy Policy"</button>
+                <button on:click=move|_| open("help",0)>"Terms & Conditions"</button>
+                <button on:click=move|_| open("help",0)>"Refund Policy"</button>
+                <button on:click=move|_| open("help",0)>"Bantuan Demo"</button>
+              </nav>
+              <nav class="lz-footer-col" aria-label="Products">
+                <h4>"PRODUCTS"</h4>
+                <button on:click=go("journeys")>"Customer Journeys"</button>
+                <button on:click=go("opportunities")>"Pipeline Peluang"</button>
+                <button on:click=go("cases")>"Cases & SLA"</button>
+                <button on:click=go("quotes")>"Quotes"</button>
+                <button on:click=go("calendar")>"Kalender Follow-up"</button>
+              </nav>
+              <nav class="lz-footer-col" aria-label="Social">
+                <h4>"SOCIAL"</h4>
+                <a href="https://rezipn.github.io/porto-rezi/" target="_blank" rel="noopener noreferrer">"Portfolio ↗"</a>
+                <a href="https://github.com/rezipn" target="_blank" rel="noopener noreferrer">"GitHub ↗"</a>
+                <a href="https://www.linkedin.com/in/reziipn" target="_blank" rel="noopener noreferrer">"LinkedIn ↗"</a>
+                <a href="https://dribbble.com/reziipn" target="_blank" rel="noopener noreferrer">"Dribbble ↗"</a>
+              </nav>
+            </div>
+            <div class="lz-footer-mid">
+              <span class="lz-footer-sq" aria-hidden="true"></span>
+              <p>"ZeeCRM menyatukan leads, pipeline, cases, dan follow-up dalam satu alur Customer Journeys — demo portofolio Rezi Palifta Nadaredo, data dummy, dibangun dengan Rust WebAssembly. Semarang / remote."</p>
+              <div class="lz-footer-icons">
+                <a href="https://rezipn.github.io/porto-rezi/" target="_blank" rel="noopener noreferrer" aria-label="Portfolio Rezi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9Z"/></svg></a>
+                <a href="https://github.com/rezipn" target="_blank" rel="noopener noreferrer" aria-label="GitHub rezipn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.2-.4-1.2.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.4 4.7-4.6 4.9.4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg></a>
+                <a href="https://www.linkedin.com/in/reziipn" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn reziipn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.7 4.8 6.1V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a>
+                <a href="https://dribbble.com/reziipn" target="_blank" rel="noopener noreferrer" aria-label="Dribbble reziipn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M5.5 6.5c4 4.5 8.5 6.8 14 6.8M19.5 8.5c-4.8 1-9.7 4.6-12.6 10M9 3.6c3.4 3.2 5.8 7.4 7 12.6"/></svg></a>
+              </div>
+            </div>
+            <p class="lz-footer-credit">"© 2026 ZeeCRM · Demo portfolio, data dummy · Foto latar: Pawel Czerwinski / Unsplash · Foto dummy: Unsplash"</p>
+            <svg class="lz-footer-giant" viewBox="0 0 1000 185" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="lz-giant-grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6C5CE7"/><stop offset=".42" stop-color="#4F8DF9"/><stop offset=".72" stop-color="#38b6d9"/><stop offset="1" stop-color="#2FD3AE"/></linearGradient></defs><text x="0" y="158" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="url(#lz-giant-grad)">"ZEECRM"</text></svg>
           </footer>
         </main>}.into_any()
       } else {
