@@ -210,8 +210,8 @@ fn App() -> impl IntoView {
         ("Maya Kusuma","#B49AD9","+","white"),("Fajar Nugroho","#10141A","1","red"),
         ("Intan Permata","#5B74A8","+","white"),("Rudi Hartono","#CE6969","+","white"),
     ];
-    let rail: [(&str,&str,&str);9] = [
-        ("chev-l","Back","landing"),("share2","Relationship","journeys"),("share","Share","journeys"),
+    let rail: [(&str,&str,&str);8] = [
+        ("chev-l","Back","landing"),("share2","Relationship","journeys"),
         ("plus","New Lead","leads"),("phone","Mobile","journeys"),
         ("db","Database","leads"),("cal","Calendar","calendar"),("send","Send","quotes"),("alert","Alerts","cases"),
     ];
