@@ -21,3 +21,9 @@ Buka http://127.0.0.1:8080
 3. Settings → Pages → Source: GitHub Actions
 4. Workflow `.github/workflows/pages.yml` build Trunk dan deploy otomatis
 5. Live di https://rezipn.github.io/zeecrm/
+
+## Revisi visual Customer Journeys
+Dashboard direvisi mengikuti prompt referensi detail (token warna, panel notch
+avatar, konektor SVG, tiles miring, donut, mobile 3 layar, tema terang/gelap),
+tetap **Rust Leptos WebAssembly** — bukan React. Nama/logo ZeeCRM orisinal,
+avatar inisial berwarna, data dummy.
